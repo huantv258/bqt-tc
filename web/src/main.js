@@ -4,6 +4,8 @@ import App from './App.vue'
 import Home from './views/Home.vue'
 import YearPlan from './views/YearPlan.vue'
 import EventPage from './views/EventPage.vue'
+import ItemPage from './views/ItemPage.vue'
+import MoneyPage from './views/MoneyPage.vue'
 import { PAGES } from './data/index.js'
 import './style.css'
 import { stickOffset } from './scroll.js'
@@ -12,8 +14,9 @@ const routes = [
   { path: '/', component: Home, meta: { title: 'Ban Quản trị TC3' } },
   { path: '/nam-2027', component: YearPlan, meta: { title: 'Kế hoạch năm 2027 TC3' } },
   ...PAGES.map(p => ({ path: '/' + p.slug, component: EventPage, props: { e: p }, meta: { title: p.tab } })),
-  // Link tới một hạng mục: mở trang và bung sẵn hạng mục đó (không còn trang chi tiết riêng)
-  ...PAGES.map(p => ({ path: '/' + p.slug + '/:id', component: EventPage, props: r => ({ e: p, openId: r.params.id }), meta: { title: p.tab } })),
+  // Màn chi tiết: thu chi & hóa đơn của cả trang, và từng hạng mục (tiêu đề tab do màn tự đặt)
+  ...PAGES.map(p => ({ path: '/' + p.slug + '/thu-chi', component: MoneyPage, props: { e: p } })),
+  ...PAGES.map(p => ({ path: '/' + p.slug + '/:id', component: ItemPage, props: r => ({ e: p, id: r.params.id }) })),
   { path: '/:p(.*)*', redirect: '/' },
 ]
 
@@ -27,7 +30,6 @@ const router = createRouter({
   scrollBehavior: (to, from, saved) => {
     if (saved) return saved
     if (to.hash) return { el: to.hash, top: stickOffset(), behavior: 'smooth' }
-    if (to.params.id) return false // EventPage tự cuộn tới hạng mục đang mở
     return { top: 0 }
   },
 })

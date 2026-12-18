@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 // Lưới ảnh Khoảnh khắc; bấm ảnh để xem lớn, mũi tên trái/phải để chuyển, Esc hoặc bấm nền để đóng
-const props = defineProps({ anh: Array })
+const props = defineProps({ anh: Array, empty: { type: String, default: 'Ảnh sẽ được cập nhật sau sự kiện.' } })
 const dlg = ref(null)
 const cur = ref(0)
 const show = i => { cur.value = i; dlg.value.showModal() }
@@ -27,7 +27,7 @@ const onTe = e => {
       <span>{{ a.alt }}</span>
     </button>
   </div>
-  <p v-else class="note">Ảnh sẽ được cập nhật sau sự kiện.</p>
+  <p v-else class="note">{{ empty }}</p>
 
   <dialog ref="dlg" class="lb" aria-label="Xem ảnh" @keydown="onKey" @click="onBg" @touchstart.passive="onTs" @touchend="onTe">
     <figure v-if="anh.length">

@@ -46,4 +46,7 @@ export default {
     ['Dự phòng sự cố', 0, ''],
   ],
   nt: 'Hạng mục và lịch là khung đề xuất; thu quảng cáo, lãi tiền gửi và các khoản chi chờ BQT cập nhật theo sổ quỹ và hợp đồng.',
+  // hd: ảnh hóa đơn, chứng từ. File trong web/public/hoa-don/quy-bao-tri/
+  //   { src, alt: mô tả, w, h, hm: id hạng mục (để hiện ở màn chi tiết hạng mục), ngay: ngày hóa đơn }
+  hd: [],
 }

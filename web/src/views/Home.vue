@@ -5,7 +5,7 @@ import { MENU, vnd, totals, progress, itemsOf } from '../data/index.js'
 // Thẻ có trang dữ liệu thì hiện thu chi và tiến độ hạng mục.
 const groups = MENU.map(g => ({
   ...g,
-  items: g.items.filter(i => !i.to.includes('#'))
+  items: g.items.filter(i => !i.to.includes('#') && i.to.split('/').length === 2)
     .map(i => ({ ...i, t: i.page ? totals(i.page) : null, p: i.page ? progress(itemsOf(i.page)) : null })),
 }))
 </script>

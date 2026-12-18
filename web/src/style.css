@@ -1,6 +1,6 @@
 :root{
   /* --navh: chiều cao thanh menu dính ở trên; --stick: khoảng chừa khi cuộn tới một phần (menu + thanh chuyển phần) */
-  --navh:58px;--stick:116px;
+  --navh:58px;--stick:72px;
   color-scheme:dark;--ac:var(--gold);--bg:#0f2a20;--bg2:#163829;--bg3:#0b1f17;--ink:#f6f1e4;--ink2:#c3d2c7;--dk:#1c2420;--gold:#e7c36a;--pink:#f29bb0;--sky:#8cc8e8;--grn:#8fd1a8;--red:#d0435a;--line:#2c5240}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
@@ -56,7 +56,7 @@ td.eq{color:var(--ink2)}
 
 /* ===== Điện thoại ===== */
 @media(max-width:760px){
-  :root{--navh:0px;--stick:60px}
+  :root{--navh:0px;--stick:12px}
   body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   .band{padding-block:20px;padding-inline:16px}
   h1{font-size:28px}

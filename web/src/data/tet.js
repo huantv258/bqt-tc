@@ -45,4 +45,7 @@ export default {
   ],
   nt: 'Phân bổ chi là đề xuất để bàn, chốt sau khi cư dân góp ý (hạn 15/1).',
   anh: [],
+  // hd: ảnh hóa đơn, chứng từ. File trong web/public/hoa-don/tet-2027/
+  //   { src, alt: mô tả, w, h, hm: id hạng mục (để hiện ở màn chi tiết hạng mục), ngay: ngày hóa đơn }
+  hd: [],
 }

@@ -56,4 +56,7 @@ export default {
     { src: '/khoanh-khac/noel-2026/be-cu-dan-ben-cay-thong.webp', alt: 'Bé cư dân nhận quà bên cây thông', w: 1500, h: 2000 },
     { src: '/khoanh-khac/noel-2026/cu-dan-chup-anh.webp', alt: 'Cư dân chụp ảnh lưu niệm bên cây thông', w: 2000, h: 1500 },
   ],
+  // hd: ảnh hóa đơn, chứng từ. File trong web/public/hoa-don/noel-2026/
+  //   { src, alt: mô tả, w, h, hm: id hạng mục (để hiện ở màn chi tiết hạng mục), ngay: ngày hóa đơn }
+  hd: [],
 }

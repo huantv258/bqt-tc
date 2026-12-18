@@ -7,15 +7,15 @@ export const PAGES = [noel, tet, quyBaoTri]
 export { noel, tet, quyBaoTri }
 
 // Menu 2 nhóm chính. Thêm trang mới: tạo file dữ liệu, thêm vào PAGES và vào items của nhóm.
-// Mục có dấu # trỏ tới một phần trong trang (tong-quan, chi-tiet, thu-chi).
+// Mục có dấu # trỏ tới một phần trong trang (ke-hoach, khoanh-khac); /<slug>/thu-chi là màn thu chi & hóa đơn.
 export const MENU = [
   {
     key: 'tai-chinh', label: 'Tài chính & bảo trì', short: 'Tài chính', accent: 'var(--sky)',
     desc: 'Quỹ bảo trì, vận hành và bảo trì phần sở hữu chung',
     items: [
       { to: '/' + quyBaoTri.slug, label: 'Quỹ bảo trì', hint: 'Tổng quan quỹ và lịch bảo trì', page: quyBaoTri },
-      { to: '/' + quyBaoTri.slug + '#chi-tiet', label: 'Vận hành & bảo trì chi tiết', hint: 'Hạng mục, chu kỳ, đơn vị thực hiện' },
-      { to: '/' + quyBaoTri.slug + '#thu-chi', label: 'Thu chi quỹ', hint: 'Số dư, thu quảng cáo, các khoản chi' },
+      { to: '/' + quyBaoTri.slug + '#ke-hoach', label: 'Hạng mục vận hành & bảo trì', hint: 'Hạng mục theo nhóm, trạng thái' },
+      { to: '/' + quyBaoTri.slug + '/thu-chi', label: 'Thu chi & hóa đơn', hint: 'Số dư, thu quảng cáo, các khoản chi' },
     ],
   },
   {
