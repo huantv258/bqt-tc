@@ -10,7 +10,7 @@ export { noel, tet, quyBaoTri }
 // Mục có dấu # trỏ tới một phần trong trang (tong-quan, chi-tiet, thu-chi).
 export const MENU = [
   {
-    key: 'tai-chinh', label: 'Tài chính & bảo trì', accent: 'var(--sky)',
+    key: 'tai-chinh', label: 'Tài chính & bảo trì', short: 'Tài chính', accent: 'var(--sky)',
     desc: 'Quỹ bảo trì, vận hành và bảo trì phần sở hữu chung',
     items: [
       { to: '/' + quyBaoTri.slug, label: 'Quỹ bảo trì', hint: 'Tổng quan quỹ và lịch bảo trì', page: quyBaoTri },
@@ -19,7 +19,7 @@ export const MENU = [
     ],
   },
   {
-    key: 'su-kien', label: 'Kế hoạch sự kiện năm', accent: 'var(--gold)',
+    key: 'su-kien', label: 'Kế hoạch sự kiện năm', short: 'Sự kiện', accent: 'var(--gold)',
     desc: 'Các dịp lễ, hoạt động cộng đồng và thu chi từng sự kiện',
     items: [
       { to: '/nam-2027', label: 'Lịch cả năm 2027', hint: 'Từ Noel 2026 đến hết 2027' },

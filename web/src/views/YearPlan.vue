@@ -31,7 +31,8 @@ const M = [
 const ev = M.flatMap(x => x.a.map(a => ({ m: x.m + (x.y ? '/' + x.y : ''), name: a[1], thu: a[2], chi: a[3] })))
 const ti = ev.reduce((s, a) => s + a.thu, 0), to = ev.reduce((s, a) => s + a.chi, 0)
 const thuRows = ev.filter(a => a.thu)
-const chiRows = ev.filter(a => !/Công khai|góp ý|Chuẩn bị|Kiểm tra|Nhận quà/.test(a.name))
+// Chỉ liệt kê sự kiện đã có số; sự kiện chưa có thu chi không làm dài danh sách
+const chiRows = ev.filter(a => a.chi)
 const mx = Math.max(1, ...ev.map(a => Math.max(a.thu, a.chi)))
 const w = v => (v / mx * 100).toFixed(1) + '%'
 </script>
@@ -45,7 +46,8 @@ const w = v => (v / mx * 100).toFixed(1) + '%'
           <div v-for="a in thuRows" :key="a.m + a.name" class="li"><span>{{ a.m }} · {{ a.name }}</span><b>{{ sh(a.thu) }}</b><div class="bar"><i :style="{ width: w(a.thu), background: 'var(--grn)' }"></i></div></div>
         </div>
         <div class="card out yc"><h3>Chi cả năm <span>{{ vnd(to) }}</span></h3>
-          <div v-for="a in chiRows" :key="a.m + a.name" class="li"><span>{{ a.m }} · {{ a.name }}</span><b>{{ sh(a.chi) }}</b><div v-if="a.chi" class="bar"><i :style="{ width: w(a.chi), background: 'var(--gold)' }"></i></div></div>
+          <div v-for="a in chiRows" :key="a.m + a.name" class="li"><span>{{ a.m }} · {{ a.name }}</span><b>{{ sh(a.chi) }}</b><div class="bar"><i :style="{ width: w(a.chi), background: 'var(--gold)' }"></i></div></div>
+          <p v-if="!chiRows.length" class="none">Chưa có khoản chi.</p>
         </div>
       </div>
       <div class="bal yb"><span>Cân đối thu − chi</span><b>{{ vnd(ti - to) }}</b></div>
@@ -65,7 +67,7 @@ const w = v => (v / mx * 100).toFixed(1) + '%'
             <div v-for="h in x.h || []" :key="h[0]" class="h"><b>{{ h[0] }}</b> · {{ h[1] }}</div>
             <div v-for="a in x.a" :key="a[1]" class="a">
               <div><b>{{ a[0] }}</b> · <RouterLink v-if="a[4]" :to="a[4]">{{ a[1] }}</RouterLink><template v-else>{{ a[1] }}</template></div>
-              <div class="mo"><span>Thu</span><b :class="{ t: a[2] }">{{ sh(a[2]) }}</b><span>Chi</span><b :class="{ o: a[3] }">{{ sh(a[3]) }}</b></div>
+              <div v-if="a[2] || a[3]" class="mo"><span>Thu</span><b :class="{ t: a[2] }">{{ sh(a[2]) }}</b><span>Chi</span><b :class="{ o: a[3] }">{{ sh(a[3]) }}</b></div>
             </div>
           </div>
         </li>
@@ -80,6 +82,7 @@ const w = v => (v / mx * 100).toFixed(1) + '%'
 .yc h3 span{font-family:"Playfair Display",serif;font-size:28px;font-variant-numeric:tabular-nums}
 .in h3{color:var(--grn)}.out h3{color:var(--gold)}
 .yb b{color:var(--pink)}
+.none{color:var(--ink2);font-size:14px;margin:8px 0 0}
 .li{padding:7px 0}
 .yr{position:relative;height:56px;background:var(--bg3);border-radius:12px;overflow:hidden;margin-top:28px}
 .yr i{position:absolute;top:0;bottom:0;background:var(--pink);min-width:4px}
@@ -106,4 +109,15 @@ const w = v => (v / mx * 100).toFixed(1) + '%'
 .mo span{color:var(--ink2)}.mo b{text-align:end;font-weight:600}
 .mo .t{color:var(--grn)}.mo .o{color:var(--gold)}
 @media(max-width:560px){.a{grid-template-columns:minmax(0,1fr)}.mo{border-left:0;border-top:1px solid var(--line);padding:6px 0 0}}
+@media(max-width:760px){
+  .yh{font-size:26px;margin-bottom:14px}
+  .yc h3 span{font-size:22px}
+  .yr{height:40px;margin-top:20px}
+  .ms{font-size:11px}
+  #tl::before{left:2.6em}
+  .r{grid-template-columns:2.6em minmax(0,1fr);gap:0 16px}
+  .r::after{left:calc(2.6em - 6px)}
+  .m{font-size:20px;padding-right:8px}
+  .h,.a{font-size:14px}
+}
 </style>

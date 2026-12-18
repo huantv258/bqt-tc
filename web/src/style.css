@@ -1,6 +1,9 @@
-:root{color-scheme:dark;--ac:var(--gold);--bg:#0f2a20;--bg2:#163829;--bg3:#0b1f17;--ink:#f6f1e4;--ink2:#c3d2c7;--dk:#1c2420;--gold:#e7c36a;--pink:#f29bb0;--sky:#8cc8e8;--grn:#8fd1a8;--red:#d0435a;--line:#2c5240}
+:root{
+  /* --navh: chiều cao thanh menu dính ở trên; --stick: khoảng chừa khi cuộn tới một phần (menu + thanh chuyển phần) */
+  --navh:58px;--stick:116px;
+  color-scheme:dark;--ac:var(--gold);--bg:#0f2a20;--bg2:#163829;--bg3:#0b1f17;--ink:#f6f1e4;--ink2:#c3d2c7;--dk:#1c2420;--gold:#e7c36a;--pink:#f29bb0;--sky:#8cc8e8;--grn:#8fd1a8;--red:#d0435a;--line:#2c5240}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0}
 a{color:inherit}
 .band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
@@ -22,7 +25,7 @@ h1{font-size:clamp(34px,5.4vw,52px)}
 .st .q{background:var(--ac);color:var(--dk)}.st .q span{color:#3b3a2c}
 
 /* Trang sự kiện */
-.sec{margin-top:28px;scroll-margin-top:80px}
+.sec{margin-top:28px;scroll-margin-top:var(--stick)}
 .sec>h3{font-size:24px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
 .sec>h3 em{font-style:normal;font-family:"Be Vietnam Pro",sans-serif;font-size:13px;font-weight:600;background:var(--ac);color:var(--dk);border-radius:99px;padding:3px 10px}
 .ov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px}
@@ -50,3 +53,24 @@ td.eq{color:var(--ink2)}
 .bal{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;background:var(--bg3);border-radius:12px;padding:12px 16px;font-size:17px}
 .bal b{color:var(--ac);font-variant-numeric:tabular-nums}
 .note{color:var(--ink2);font-size:14px;margin:10px 0 0}
+
+/* ===== Điện thoại ===== */
+@media(max-width:760px){
+  :root{--navh:0px;--stick:60px}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .band{padding-block:20px;padding-inline:16px}
+  h1{font-size:28px}
+  .sub{font-size:14px;margin-top:6px}
+  /* 3 ô số: Thu, Chi nằm cạnh nhau; Quỹ còn lại chiếm cả hàng */
+  .st{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+  .st div{padding:10px 12px;border-radius:12px}
+  .st span{font-size:12px}
+  .st b{font-size:clamp(17px,5.4vw,22px)}
+  .st .q{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .sec{margin-top:22px}
+  .sec>h3{font-size:21px}
+  .card{padding:14px}
+  .kv{grid-template-columns:6.2em minmax(0,1fr);font-size:15px}
+  .foot{font-size:13px}
+}
+@media(hover:none){.hc:hover,.ph:hover img{transform:none}}

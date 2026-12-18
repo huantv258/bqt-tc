@@ -1,0 +1,10 @@
+{
+  "name": "Ban Quản trị TC3",
+  "short_name": "BQT TC3",
+  "description": "Kế hoạch sự kiện, thu chi và quỹ bảo trì của cư dân tòa TC3",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f2a20",
+  "theme_color": "#0b1f17",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

@@ -3,6 +3,8 @@ import { computed, reactive, watch, nextTick } from 'vue'
 import MoneyRow from '../components/MoneyRow.vue'
 import StatusTag from '../components/StatusTag.vue'
 import MomentGallery from '../components/MomentGallery.vue'
+import SectionNav from '../components/SectionNav.vue'
+import { stickOffset } from '../scroll.js'
 import { vnd, totals, moneyOf, itemsOf, progress, phaseStatus } from '../data/index.js'
 
 // Một trang cho Noel, Tết, Quỹ bảo trì. Dữ liệu trong src/data.
@@ -32,13 +34,14 @@ const sumAll = computed(() => groups.value.reduce((a, g) => ({ ti: a.ti + g.ti, 
 const open = reactive(new Set())
 const toggle = id => (open.has(id) ? open.delete(id) : open.add(id))
 const money = (rows, v) => (rows.length ? vnd(v) : '—')
+const secs = computed(() => [['tong-quan', 'Tổng quan'], ['chi-tiet', 'Hạng mục'], ['thu-chi', 'Thu chi'], ...(props.e.anh ? [['khoanh-khac', 'Ảnh']] : [])])
 
 watch(() => props.openId, async id => {
   if (!id) return
   open.add(id)
   await nextTick()
   const el = document.getElementById('hm-' + id)
-  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 80 })
+  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - stickOffset() })
 }, { immediate: true })
 </script>
 
@@ -58,8 +61,9 @@ watch(() => props.openId, async id => {
         </div>
       </div>
     </header>
+    <SectionNav :key="e.slug" :secs="secs" />
 
-    <section class="band" style="padding-top:8px">
+    <section class="band" style="padding-top:0">
       <div class="wrap">
         <div id="tong-quan" class="sec">
           <h3><em>Phần 1</em>Kế hoạch tổng quan</h3>
@@ -164,14 +168,14 @@ a.pr:hover{background:#1c4433}
 .cols{font-size:13px;color:var(--ink2);padding:0 12px 6px}
 .num{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
 .num em{display:none}
-.grp{background:var(--bg2);border-radius:14px;margin-bottom:12px;overflow:hidden;scroll-margin-top:80px}
+.grp{background:var(--bg2);border-radius:14px;margin-bottom:12px;overflow:hidden;scroll-margin-top:var(--stick)}
 .gh{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--line);background:#1a3f2f}
 .gn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ac);color:var(--dk);display:grid;place-items:center;font-weight:700;font-size:14px}
 .gh>div{flex:1;min-width:0}
 .gh b{font-family:"Playfair Display",serif;font-size:20px}
 .gh small{color:var(--ink2);margin-left:10px;font-size:14px}
 .gp{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);flex:0 1 180px}
-.it{border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.it{border-bottom:1px solid var(--line);scroll-margin-top:var(--stick)}
 .it:last-child{border-bottom:0}
 .row{all:unset;display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.5fr) 8.5em 9.5em 9.5em 1.2em;gap:12px;align-items:center;box-sizing:border-box;width:100%;cursor:pointer;padding:10px 12px;font-size:15px}
 .row:hover{background:#1c4433}

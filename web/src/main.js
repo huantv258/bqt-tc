@@ -6,6 +6,7 @@ import YearPlan from './views/YearPlan.vue'
 import EventPage from './views/EventPage.vue'
 import { PAGES } from './data/index.js'
 import './style.css'
+import { stickOffset } from './scroll.js'
 
 const routes = [
   { path: '/', component: Home, meta: { title: 'Ban Quản trị TC3' } },
@@ -25,7 +26,7 @@ const router = createRouter({
   routes,
   scrollBehavior: (to, from, saved) => {
     if (saved) return saved
-    if (to.hash) return { el: to.hash, top: 72, behavior: 'smooth' }
+    if (to.hash) return { el: to.hash, top: stickOffset(), behavior: 'smooth' }
     if (to.params.id) return false // EventPage tự cuộn tới hạng mục đang mở
     return { top: 0 }
   },

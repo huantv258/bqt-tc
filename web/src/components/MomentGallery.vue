@@ -8,6 +8,16 @@ const show = i => { cur.value = i; dlg.value.showModal() }
 const go = d => { cur.value = (cur.value + d + props.anh.length) % props.anh.length }
 const onKey = e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }
 const onBg = e => { if (e.target === dlg.value) dlg.value.close() }
+// Vuốt ngang trên điện thoại để chuyển ảnh, vuốt xuống để đóng
+let x0 = null, y0 = null
+const onTs = e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY }
+const onTe = e => {
+  if (x0 === null) return
+  const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1)
+  else if (dy > 80) dlg.value.close()
+  x0 = null
+}
 </script>
 
 <template>
@@ -19,7 +29,7 @@ const onBg = e => { if (e.target === dlg.value) dlg.value.close() }
   </div>
   <p v-else class="note">Ảnh sẽ được cập nhật sau sự kiện.</p>
 
-  <dialog ref="dlg" class="lb" aria-label="Xem ảnh" @keydown="onKey" @click="onBg">
+  <dialog ref="dlg" class="lb" aria-label="Xem ảnh" @keydown="onKey" @click="onBg" @touchstart.passive="onTs" @touchend="onTe">
     <figure v-if="anh.length">
       <img :src="anh[cur].src" :alt="anh[cur].alt">
       <figcaption>{{ anh[cur].alt }} · {{ cur + 1 }}/{{ anh.length }}</figcaption>
@@ -35,6 +45,12 @@ const onBg = e => { if (e.target === dlg.value) dlg.value.close() }
 <style scoped>
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(220px,30vw,360px);gap:12px;grid-auto-flow:dense}
 @media(max-width:800px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(200px,60vw,320px)}}
+@media(max-width:760px){
+  .gal{gap:8px}
+  .lb figure{padding:56px 8px 24px}
+  .lb img{max-height:calc(100vh - 120px)}
+  .nv{display:none!important}
+}
 .ph{all:unset;cursor:zoom-in;position:relative;border-radius:14px;overflow:hidden;background:var(--bg2)}
 .ph.wide{grid-column:span 2}
 .ph:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
