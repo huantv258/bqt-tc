@@ -71,7 +71,7 @@ const ICON = {
 <style scoped>
 .nav{position:sticky;top:0;z-index:10;background:var(--bg3);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
 .nav-in{display:flex;gap:6px 22px;align-items:center;padding-block:10px;flex-wrap:wrap}
-.brand{font-family:"Playfair Display",serif;font-weight:700;font-size:19px;color:var(--gold);margin-right:auto;text-decoration:none}
+.brand{font-weight:700;font-size:18px;color:var(--gold);margin-right:auto;text-decoration:none}
 .dd{position:relative}
 .dd button{all:unset;cursor:pointer;color:var(--ink2);font-size:15px;padding:6px 0;border-bottom:2px solid transparent;display:flex;gap:6px;align-items:center}
 .dd button:hover,.dd.open button{color:var(--ink)}

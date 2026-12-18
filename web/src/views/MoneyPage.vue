@@ -58,11 +58,10 @@ watchEffect(() => { document.title = 'Thu chi · ' + props.e.tab })
 <style scoped>
 .nar{max-width:760px}
 .sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
-.sum div{background:var(--bg2);border-radius:12px;padding:10px 14px}
+.sum div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .sum small{display:block;color:var(--ink2);font-size:13px}
-.sum b{font-family:"Playfair Display",serif;font-size:clamp(18px,4.6vw,26px);font-variant-numeric:tabular-nums}
-.sum .q{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;background:var(--ac);color:var(--dk)}
-.sum .q small{color:#3b3a2c}
+.sum b{font-size:clamp(17px,4.4vw,24px);font-variant-numeric:tabular-nums}
+.sum .q{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:20px;background:var(--bg3);border-radius:12px;padding:4px}
 .tabs button{all:unset;cursor:pointer;text-align:center;padding:10px;border-radius:9px;color:var(--ink2);font-weight:600;font-size:15px}
 .tabs button.on{background:var(--bg2);color:var(--ink)}
@@ -73,10 +72,10 @@ watchEffect(() => { document.title = 'Thu chi · ' + props.e.tab })
 .mr small{display:block;color:var(--ink2);font-size:13px}
 .mr b{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
 .mr i{color:var(--ink2);font-style:normal;font-size:20px;text-align:center}
-.lk:hover span{color:var(--ac)}
-.inc{color:var(--grn)}
+.lk:hover span{text-decoration:underline;text-underline-offset:3px}
+.inc{color:inherit}
 .neg{color:var(--red)}
 .none{color:var(--ink2);font-size:14px;margin:10px 0 0}
 .h2{font-size:20px;margin:24px 0 10px;display:flex;align-items:center;gap:8px}
-.h2 small{font:600 13px "Be Vietnam Pro",sans-serif;background:var(--ac);color:var(--dk);border-radius:99px;padding:1px 8px}
+.h2 small{font-size:13px;font-weight:600;background:var(--bg3);color:var(--ink2);border-radius:99px;padding:1px 8px}
 </style>

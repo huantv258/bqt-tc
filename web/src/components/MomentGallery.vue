@@ -60,7 +60,7 @@ const onTe = e => {
 .doc .ph{display:flex;flex-direction:column}
 .doc .ph img{height:clamp(180px,48vw,300px);flex:none}
 .doc .ph span{position:static;background:none;padding:8px 10px;font-size:13px;line-height:1.35}
-.doc .ph span b{color:var(--ac)}
+.doc .ph span b{color:var(--ink2);font-weight:400}
 .ph:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
 .ph:hover img{transform:scale(1.03)}

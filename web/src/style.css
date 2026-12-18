@@ -3,8 +3,8 @@
   --navh:58px;--stick:72px;
   color-scheme:dark;--ac:var(--gold);--bg:#0f2a20;--bg2:#163829;--bg3:#0b1f17;--ink:#f6f1e4;--ink2:#c3d2c7;--dk:#1c2420;--gold:#e7c36a;--pink:#f29bb0;--sky:#8cc8e8;--grn:#8fd1a8;--red:#d0435a;--line:#2c5240}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0}
+body{margin:0;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:inherit;font-weight:700;line-height:1.2;margin:0}
 a{color:inherit}
 .band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1100px;margin:0 auto}
@@ -20,14 +20,14 @@ h1{font-size:clamp(34px,5.4vw,52px)}
 @media(max-width:600px){.st{grid-template-columns:minmax(0,1fr)}}
 .st div{background:var(--bg2);border-radius:14px;padding:14px 16px}
 .st span{display:block;font-size:14px;color:var(--ink2)}
-.st b{display:block;font-family:"Playfair Display",serif;font-size:clamp(24px,3.4vw,32px);font-variant-numeric:tabular-nums;line-height:1.2}
-.st .t{color:var(--grn)}
-.st .q{background:var(--ac);color:var(--dk)}.st .q span{color:#3b3a2c}
+.st b{display:block;font-size:clamp(24px,3.4vw,32px);font-variant-numeric:tabular-nums;line-height:1.2}
+.st .t{color:var(--ink)}
+.st .q{background:var(--bg2)}
 
 /* Trang sự kiện */
 .sec{margin-top:28px;scroll-margin-top:var(--stick)}
 .sec>h3{font-size:24px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
-.sec>h3 em{font-style:normal;font-family:"Be Vietnam Pro",sans-serif;font-size:13px;font-weight:600;background:var(--ac);color:var(--dk);border-radius:99px;padding:3px 10px}
+.sec>h3 em{font-style:normal;font-size:13px;font-weight:600;background:var(--bg3);color:var(--ink2);border-radius:99px;padding:3px 10px}
 .ov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px}
 @media(max-width:800px){.ov{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--bg2);border-radius:14px;padding:16px 18px}
@@ -44,14 +44,14 @@ td.eq{color:var(--ink2)}
 @media(max-width:700px){.tc{grid-template-columns:minmax(0,1fr)}}
 .tc h4{margin:0 0 6px;font-size:18px;display:flex;justify-content:space-between;gap:10px}
 .tc h4 span{font-variant-numeric:tabular-nums}
-.in h4{color:var(--grn)}.out h4{color:var(--ac)}
+.in h4,.out h4{color:var(--ink)}
 .li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .li b{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
 .li small{grid-column:1/-1;color:var(--ink2);font-size:13px}
 .li .bar{grid-column:1/-1;height:5px;border-radius:3px;background:var(--bg3)}
 .li .bar i{display:block;height:100%;border-radius:3px}
 .bal{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;background:var(--bg3);border-radius:12px;padding:12px 16px;font-size:17px}
-.bal b{color:var(--ac);font-variant-numeric:tabular-nums}
+.bal b{color:var(--ink);font-variant-numeric:tabular-nums}
 .note{color:var(--ink2);font-size:14px;margin:10px 0 0}
 
 /* ===== Điện thoại ===== */

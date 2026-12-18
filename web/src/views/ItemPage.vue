@@ -76,8 +76,7 @@ watchEffect(() => { document.title = (h.value ? h.value.ten + ' · ' : '') + pro
 .mr small{display:block;color:var(--ink2);font-size:13px}
 .mr b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .tot{font-weight:600}
-.tot b{color:var(--ac)}
-.inc{color:var(--grn)!important}
+.inc{color:inherit}
 .neg{color:var(--red)}
 .none{color:var(--ink2);font-size:14px;margin:10px 0 0}
 .pn{display:flex;justify-content:space-between;gap:12px;margin-top:28px}

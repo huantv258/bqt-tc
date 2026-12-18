@@ -38,19 +38,19 @@ const groups = MENU.map(g => ({
 
 <style scoped>
 .grp{padding-top:0}
-.gh{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;border-bottom:3px solid var(--ac);padding-bottom:10px;margin-bottom:16px}
+.gh{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
 .gh h2{font-size:clamp(26px,3.6vw,36px)}
 .gh span{color:var(--ink2)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-.hc{display:block;text-decoration:none;background:var(--bg2);border-radius:14px;padding:18px 20px;border-top:4px solid var(--ac);transition:transform .15s}
+.hc{display:block;text-decoration:none;background:var(--bg2);border-radius:14px;padding:18px 20px;border:1px solid var(--line);transition:transform .15s}
 .hc:hover{transform:translateY(-2px)}
-.hc h3{font-size:22px;color:var(--ac)}
+.hc h3{font-size:20px}
 .hc p{color:var(--ink2);margin:6px 0 12px;font-size:15px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:15px}
 dt{color:var(--ink2)}dd{margin:0;text-align:end;font-weight:600;font-variant-numeric:tabular-nums}
-dd.t{color:var(--grn)}dd.q{color:var(--ac)}
+
 .pg{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--ink2)}
 .pg i{flex:1;height:5px;border-radius:3px;background:var(--bg3);overflow:hidden}
-.pg b{display:block;height:100%;background:var(--grn)}
+.pg b{display:block;height:100%;background:var(--ink2)}
 </style>

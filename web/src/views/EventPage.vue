@@ -29,7 +29,7 @@ const phases = computed(() => {
           <span><small>Thu</small><b class="t">{{ vnd(t.ti) }}</b></span>
           <span><small>{{ e.est ? 'Chi thực tế' : 'Chi' }}</small><b>{{ vnd(t.ac) }}</b></span>
           <span class="q"><small>Còn lại</small><b>{{ vnd(t.q) }}</b></span>
-          <em>Thu chi & hóa đơn ›</em>
+          <em>Thu chi · Hóa đơn: {{ (e.hd || []).length }} ›</em>
         </RouterLink>
 
         <div class="pg" :aria-label="`Tiến độ: ${all.xong} trên ${all.n} hạng mục hoàn thành`">
@@ -76,25 +76,23 @@ const phases = computed(() => {
 .money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 16px;margin-top:18px;padding:14px 16px;background:var(--bg2);border-radius:14px;text-decoration:none;border:1px solid var(--line)}
 .money:hover{border-color:var(--ac)}
 .money small{display:block;color:var(--ink2);font-size:13px}
-.money b{font-family:"Playfair Display",serif;font-size:clamp(20px,2.6vw,28px);font-variant-numeric:tabular-nums;line-height:1.25}
-.money .t{color:var(--grn)}
-.money .q b{color:var(--ac)}
-.money em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--ac);text-align:end}
+.money b{font-size:clamp(18px,2.4vw,24px);font-variant-numeric:tabular-nums;line-height:1.25}
+.money em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--ink2);text-align:end}
 .pg{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:14px;color:var(--ink2)}
 .pg>i{flex:1;max-width:320px;height:6px;border-radius:3px;background:var(--bg2);overflow:hidden}
-.pg>i>b{display:block;height:100%;background:var(--grn);border-radius:3px}
+.pg>i>b{display:block;height:100%;background:var(--ink2);border-radius:3px}
 .pg span b{color:var(--ink)}
 .info{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 12px;margin:16px 0 0;font-size:15px}
 .info dt{color:var(--ink2)}.info dd{margin:0}
 
 .st2{font-size:clamp(22px,3vw,30px);margin-bottom:12px}
 .nt{margin:0 0 12px;padding:8px 12px;border:1px dashed var(--line);border-radius:10px;font-size:14px;color:var(--ink2)}
-.nt b{color:var(--pink)}
+.nt b{color:var(--ink)}
 .grp{background:var(--bg2);border-radius:14px;margin-bottom:12px;overflow:hidden;scroll-margin-top:var(--stick)}
-.gh{display:flex;align-items:center;gap:12px;padding:10px 12px;background:#1a3f2f}
-.gn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ac);color:var(--dk);display:grid;place-items:center;font-weight:700;font-size:14px}
+.gh{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.gn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--bg3);color:var(--ink);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px}
 .gh>div{flex:1;min-width:0}
-.gh b{font-family:"Playfair Display",serif;font-size:19px}
+.gh b{font-size:17px}
 .gh small{color:var(--ink2);margin-left:10px;font-size:14px}
 .gp{font-size:13px;color:var(--ink2)}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto 1em;gap:10px;align-items:center;padding:11px 12px;border-top:1px solid var(--line);text-decoration:none;min-height:48px;box-sizing:border-box}
