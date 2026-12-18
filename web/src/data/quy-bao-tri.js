@@ -1,5 +1,5 @@
 // Quỹ bảo trì phần sở hữu chung. Cấu trúc giống noel.js.
-// Hạng mục và lịch là khung đề xuất. Số dư quỹ 200 tỷ; các khoản khác để 0, BQT điền theo sổ quỹ.
+// Hạng mục và lịch là khung đề xuất. Số dư quỹ 120 tỷ; các khoản khác để 0, BQT điền theo sổ quỹ.
 // est: 1 = các khoản chi còn là dự kiến, chưa trừ vào quỹ. Khi đã chi thật, bỏ est.
 export default {
   slug: 'quy-bao-tri', nav: 'Quỹ bảo trì', tab: 'Quỹ bảo trì TC3', accent: 'var(--sky)', est: 1,
@@ -35,7 +35,7 @@ export default {
     { id: 'quyet-toan', ten: 'Tổng kết & quyết toán quỹ năm', tg: '26/12', pt: 'BQT', tb: 'Báo cáo quyết toán, đối chiếu sổ quỹ và sao kê ngân hàng', tt: 'cho' },
   ],
   thu: [
-    ['Số dư quỹ đầu năm 2027', 200000000000, ''],
+    ['Số dư quỹ đầu năm 2027', 120000000000, ''],
     ['Thu quảng cáo', 0, 'màn hình thang máy, sảnh, bảng tin; chờ cập nhật'],
     ['Lãi tiền gửi', 0, 'chờ cập nhật'],
   ],
