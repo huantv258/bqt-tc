@@ -1,5 +1,5 @@
 import { createApp } from 'vue'
-import { createRouter, createWebHashHistory } from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
 import App from './App.vue'
 import Home from './views/Home.vue'
 import YearPlan from './views/YearPlan.vue'
@@ -17,12 +17,19 @@ const routes = [
   { path: '/:p(.*)*', redirect: '/' },
 ]
 
-// Hash history: chạy được trên mọi hosting tĩnh, không cần cấu hình rewrite
+// Link cũ dạng /#/noel-2026 → /noel-2026, để link đã chia sẻ trước đây vẫn mở đúng trang
+if (location.hash.startsWith('#/')) history.replaceState(null, '', location.hash.slice(1))
+
+// Đường dẫn sạch (/quy-bao-tri/pccc). Hosting cần trả index.html cho mọi đường dẫn: xem web/vercel.json
 const router = createRouter({
-  history: createWebHashHistory(),
+  history: createWebHistory(),
   routes,
-  scrollBehavior: to => (to.hash ? { el: to.hash, top: 72, behavior: 'smooth' } : { top: 0 }),
+  scrollBehavior: (to, from, saved) => saved || (to.hash ? { el: to.hash, top: 72, behavior: 'smooth' } : { top: 0 }),
 })
-router.afterEach(to => { if (to.meta.title) document.title = to.meta.title })
+router.afterEach(to => {
+  if (to.meta.title) document.title = to.meta.title
+  // Link tới một phần trong trang (#chi-tiet, #thu-chi) chỉ dùng để cuộn tới; sau đó bỏ # khỏi thanh địa chỉ
+  if (to.hash) setTimeout(() => history.replaceState(history.state, '', to.path), 0)
+})
 
 createApp(App).use(router).mount('#app')
