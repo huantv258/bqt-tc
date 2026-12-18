@@ -4,6 +4,7 @@ import { vnd, totals, noel, tet } from '../data/index.js'
 // Kế hoạch năm — chuyển từ "Kế hoạch năm 2027 TC3.html".
 // Sự kiện có trang riêng (Noel, Tết) lấy thu chi thẳng từ trang đó, nên chỉ cần sửa một chỗ.
 const sh = n => (n ? vnd(n) : '—')
+const monthName = m => 'Tháng ' + m.slice(1)
 const doy = s => { const [d, m] = s.split('/').map(Number); return (Date.UTC(2027, m - 1, d) - Date.UTC(2027, 0, 1)) / 864e5 }
 
 // Kỳ nghỉ lễ 2027: [từ, đến, 't' = Tết]
@@ -16,7 +17,7 @@ const M = [
   { m: 'T1', h: [['1 – 3/1', 'Tết Dương lịch, 3 ngày']], a: [] },
   { m: 'T2', h: [['4 – 10/2', 'Tết Nguyên đán, 7 ngày']], a: [['15/1 – 14/2', 'Tết Nguyên đán', tet]] },
   { m: 'T3', a: [['7/3', 'Hội nghị cư dân'], ['8/3', 'Tặng hoa chị em cư dân']] },
-  { m: 'T4', h: [['16 – 18/4', 'Giỗ Tổ Hùng Vương, 3 ngày'], ['30/4 – 3/5', 'Giải phóng miền Nam & Quốc tế Lao động, 4 ngày']], a: [['Trước 30/4', 'Kiểm tra PCCC']] },
+  { m: 'T4', h: [['16 – 18/4', 'Giỗ Tổ Hùng Vương, 3 ngày'], ['30/4 – 3/5', 'Giải phóng miền Nam & Quốc tế Lao động, 4 ngày']], a: [] },
   { m: 'T5', a: [['30/5', 'Ngày hội thiếu nhi']] },
   { m: 'T6', a: [['Đầu hè', 'Sinh hoạt hè']] },
   { m: 'T7', h: [['27/7', 'Ngày Tổ quốc tri ân, 1 ngày']], a: [['Giữa năm', 'Công khai thu chi 6 tháng']] },
@@ -52,25 +53,25 @@ const ti = ev.reduce((s, a) => s + a.ti - a.carry, 0), to = ev.reduce((s, a) => 
   <section class="band" style="padding-top:8px">
     <div class="wrap">
       <h2 class="h2">Từng tháng</h2>
-      <ol class="tl">
-        <li v-for="(x, i) in M" :key="i" class="r">
-          <div class="m">{{ x.m }}<small v-if="x.y">{{ x.y }}</small></div>
-          <div class="c">
-            <div v-for="h in x.h || []" :key="h[0]" class="h"><b>{{ h[0] }}</b> · {{ h[1] }}</div>
-            <div v-for="a in x.a" :key="a[1]" class="a">
-              <div class="an"><span class="d">{{ a[0] }}</span><RouterLink v-if="a[2]" :to="'/' + a[2].slug">{{ a[1] }}</RouterLink><template v-else>{{ a[1] }}</template></div>
-              <template v-if="a[2]">
-                <dl class="mo">
-                  <dt>Thu</dt><dd>{{ sh(totals(a[2]).ti) }}</dd>
-                  <dt>{{ a[2].est ? 'Chi thực tế' : 'Chi' }}</dt><dd>{{ sh(totals(a[2]).ac) }}</dd>
-                  <dt>Còn lại</dt><dd>{{ vnd(totals(a[2]).q) }}</dd>
-                </dl>
-                <RouterLink :to="'/' + a[2].slug + '/thu-chi'" class="bill">Hóa đơn: {{ (a[2].hd || []).length }} ›</RouterLink>
-              </template>
+      <section v-for="(x, i) in M" :key="i" class="mon">
+        <h3 class="mh">{{ monthName(x.m) }}<small v-if="x.y"> · {{ x.y }}</small></h3>
+        <!-- Dòng thời gian: đường kẻ dọc, mỗi mục một chấm; chấm rỗng là ngày nghỉ, chấm đặc là sự kiện -->
+        <ul class="ev">
+          <li v-for="h in x.h || []" :key="h[0]" class="hol"><span class="d">{{ h[0] }}</span> {{ h[1] }}</li>
+          <li v-for="a in x.a" :key="a[1]" class="act">
+            <div class="an">
+              <span><span class="d">{{ a[0] }}</span> <b>{{ a[1] }}</b></span>
+              <RouterLink v-if="a[2]" :to="'/' + a[2].slug" class="more">Xem chi tiết ›</RouterLink>
             </div>
-          </div>
-        </li>
-      </ol>
+            <dl v-if="a[2]" class="mo">
+              <dt>Thu</dt><dd>{{ sh(totals(a[2]).ti) }}</dd>
+              <dt>{{ a[2].est ? 'Chi thực tế' : 'Chi' }}</dt><dd>{{ sh(totals(a[2]).ac) }}</dd>
+              <dt>Còn lại</dt><dd>{{ vnd(totals(a[2]).q) }}</dd>
+            </dl>
+          </li>
+          <li v-if="!x.a.length && !(x.h || []).length" class="hol">Chưa có sự kiện</li>
+        </ul>
+      </section>
     </div>
   </section>
 </template>
@@ -91,32 +92,32 @@ const ti = ev.reduce((s, a) => s + a.ti - a.carry, 0), to = ev.reduce((s, a) => 
 .lg i.t{background:var(--ink);opacity:.9}
 .h2{font-size:clamp(22px,3vw,30px);margin-bottom:12px}
 
-/* Từng tháng: không còn đường kẻ và chấm bên trái */
-.tl{margin:0;padding:0;list-style:none}
-.r{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 14px;padding:12px 0;border-top:1px solid var(--line)}
-.r:first-child{border-top:0}
-.m{font-size:20px;font-weight:700;line-height:1.3}
-.m small{display:block;font-size:12px;font-weight:400;color:var(--ink2)}
-.c{display:flex;flex-direction:column;gap:6px}
-.h{font-size:14px;color:var(--ink2);padding:2px 0}
-.h b{color:var(--ink);font-weight:600}
-.a{background:var(--bg2);border-radius:10px;padding:10px 12px;font-size:15px}
-.an{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
-.d{color:var(--ink2);font-size:14px}
-.a a{color:var(--ink);font-weight:600;text-underline-offset:3px}
-.mo{display:grid;grid-template-columns:repeat(3,minmax(0,max-content));justify-content:start;gap:2px 24px;margin:8px 0 0;font-variant-numeric:tabular-nums}
+/* Từng tháng: tháng làm tiêu đề; mục bên dưới là dòng thời gian có chấm */
+.mon{padding:10px 0 6px}
+.mh{font-size:17px;padding:6px 0;border-bottom:1px solid var(--line)}
+.mh small{font-weight:400;color:var(--ink2);font-size:14px}
+.ev{list-style:none;margin:10px 0 4px;padding:0 0 0 22px;position:relative}
+.ev::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.ev li{position:relative;padding:4px 0 10px}
+.ev li::before{content:"";position:absolute;left:-21px;top:9px;width:10px;height:10px;border-radius:50%;box-sizing:border-box}
+.act::before{background:var(--ink)}
+.hol::before{background:var(--bg);border:2px solid var(--ink2)}
+.hol{font-size:14px;color:var(--ink2)}
+.d{color:var(--ink2);font-size:14px;margin-right:4px}
+.an{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.an b{font-weight:600}
+.more{flex:none;font-size:14px;color:var(--ink2);text-decoration:none;white-space:nowrap}
+.more:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.mo{display:grid;grid-template-columns:repeat(3,minmax(0,max-content));justify-content:start;gap:2px 24px;margin:6px 0 0;font-variant-numeric:tabular-nums}
 .mo dt{grid-row:1;color:var(--ink2);font-size:13px}
 .mo dd{grid-row:2;margin:0;font-weight:600;white-space:nowrap}
-.bill{display:inline-block;margin-top:8px;font-size:14px;font-weight:400!important;color:var(--ink2)!important}
 @media(max-width:760px){
   .sum{grid-template-columns:1fr 1fr}
   .sum .q{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline}
   .sum b{font-size:clamp(16px,4.8vw,20px)}
   .yr{height:34px}
   .ms{font-size:11px}
-  .r{grid-template-columns:2.6em minmax(0,1fr);gap:0 10px}
-  .m{font-size:17px}
-  .a{font-size:14px}
+  .ev li{font-size:15px}
   .mo{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 10px;justify-content:stretch}
   .mo dd{font-size:13px}
 }
