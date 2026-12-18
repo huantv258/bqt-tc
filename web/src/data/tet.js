@@ -1,4 +1,4 @@
-// Tết Nguyên đán 2027 — chuyển nguyên từ "Kế hoạch Tết 2027 TC3.html"
+// Tết Nguyên đán 2027 — từ "Kế hoạch Tết 2027 TC3.html". Cấu trúc giống noel.js.
 // est: 1 = chi còn là dự kiến, chưa trừ vào quỹ
 export default {
   slug: 'tet-2027', nav: 'Tết 2027', tab: 'Kế hoạch Tết 2027 TC3', accent: 'var(--pink)', est: 1,
@@ -11,23 +11,24 @@ export default {
     ['Kinh phí', 'Quỹ đã nhận 20 triệu; cây đào do BQL cấp'],
   ],
   tl: [
-    ['Đến 15/1', 'Cư dân góp ý tưởng trên nhóm'],
-    ['30/1 · Ông Táo', 'Trang trí sảnh, nhận cây đào', 1],
-    ['Chủ nhật 31/1', 'Tất niên, gói bánh chưng cộng đồng', 1],
-    ['4 – 10/2', 'Nghỉ Tết 7 ngày'],
-    ['Chủ nhật 14/2', 'Gặp mặt đầu xuân, lì xì các cháu', 1],
-    ['Chủ nhật 7/3', 'Công khai thu chi Tết'],
+    { moc: 'Đến 15/1', hm: 'gop-y' },
+    { moc: '30/1 · Ông Táo', hm: 'trang-tri', k: 1 },
+    { moc: 'Chủ nhật 31/1', hm: 'banh-chung', k: 1 },
+    { moc: '4 – 10/2', ten: 'Kỳ nghỉ Tết 7 ngày' },
+    { moc: 'Chủ nhật 14/2', hm: 'gap-mat', k: 1 },
+    { moc: 'Chủ nhật 7/3', hm: 'cong-khai' },
   ],
-  wkTitle: 'Chi tiết công việc & thiết bị',
-  wkCols: ['Công việc', 'Thời gian', 'Phụ trách', 'Thiết bị, vật tư'],
-  wk: [
-    ['Trang trí sảnh', '25 – 30/1', 'BQT + 3 – 4 cư dân', 'Câu đối, đèn lồng, hoa, góc chụp ảnh, cây đào; thang, dây điện, ổ cắm'],
-    ['Mua nguyên liệu bánh chưng', '29 – 30/1', '2 người', 'Lá dong, gạo nếp, đậu xanh, thịt, lạt, khuôn'],
-    ['Gói bánh, tất niên', '31/1, 8h – 12h', 'Cư dân đăng ký', 'Bàn ghế, mâm, khăn; bàn trà bánh cho tất niên'],
-    ['Luộc, trông bánh', '31/1 chiều – 1/2 sáng', 'Trực luân phiên 2 người/ca', 'Nồi lớn, bếp đặt ngoài trời xa sảnh, bình chữa cháy'],
-    ['Gặp mặt đầu xuân', '14/2, 9h – 11h', 'BQT', 'Phong bao lì xì, loa, micro, trà bánh'],
-    ['Âm thanh, in ấn', 'cả dịp', '1 người', 'Loa kéo, nhạc Xuân, in danh sách lì xì, biển chỉ dẫn'],
-    ['Tổng kết, thu chi', '7/3', 'BQT', 'Sổ thu chi, hóa đơn, bảng công khai'],
+  wkTitle: 'Hạng mục chi tiết',
+  wkCols: ['Hạng mục', 'Thời gian', 'Phụ trách', 'Thiết bị, vật tư'],
+  hm: [
+    { id: 'gop-y', ten: 'Ý tưởng góp ý của cư dân', tg: 'Đến 15/1', pt: 'Cư dân; BQT tổng hợp', tb: 'Nhóm cư dân, bảng tổng hợp ý kiến', tt: 'dang' },
+    { id: 'trang-tri', ten: 'Trang trí sảnh & cây đào', tg: '25 – 30/1', pt: 'BQT + 3 – 4 cư dân', tb: 'Câu đối, đèn lồng, hoa, góc chụp ảnh, cây đào; thang, dây điện, ổ cắm', tt: 'cho', gc: 'Cây đào do BQL cấp, nhận ngày 30/1' },
+    { id: 'nguyen-lieu', ten: 'Nguyên liệu bánh chưng', tg: '29 – 30/1', pt: '2 người', tb: 'Lá dong, gạo nếp, đậu xanh, thịt, lạt, khuôn', tt: 'cho' },
+    { id: 'banh-chung', ten: 'Tất niên & gói bánh chưng', tg: '31/1, 8h – 12h', pt: 'Cư dân đăng ký', tb: 'Bàn ghế, mâm, khăn; bàn trà bánh cho tất niên', tt: 'cho' },
+    { id: 'truc-bep', ten: 'Ca trực luộc bánh', tg: '31/1 chiều – 1/2 sáng', pt: 'Trực luân phiên 2 người/ca', tb: 'Nồi lớn, bếp đặt ngoài trời xa sảnh, bình chữa cháy', tt: 'cho' },
+    { id: 'gap-mat', ten: 'Gặp mặt đầu xuân & lì xì', tg: '14/2, 9h – 11h', pt: 'BQT', tb: 'Phong bao lì xì, loa, micro, trà bánh', tt: 'cho' },
+    { id: 'am-thanh', ten: 'Âm thanh & ấn phẩm', tg: 'Cả dịp Tết', pt: '1 người', tb: 'Loa kéo, nhạc Xuân, in danh sách lì xì, biển chỉ dẫn', tt: 'cho' },
+    { id: 'cong-khai', ten: 'Tổng kết & công khai thu chi', tg: '7/3', pt: 'BQT', tb: 'Sổ thu chi, hóa đơn, bảng công khai', tt: 'cho' },
   ],
   thu: [
     ['Quỹ Tết đã nhận', 20000000, ''],
@@ -36,10 +37,10 @@ export default {
     ['Cư dân ủng hộ thêm', 0, 'cập nhật trên nhóm'],
   ],
   chi: [
-    ['Trang trí sảnh', 6000000, 'câu đối, đèn lồng, hoa, góc chụp ảnh'],
-    ['Lì xì các cháu', 5000000, ''],
-    ['Tất niên, gói bánh chưng', 5000000, 'nguyên liệu, nồi, bếp, củi'],
-    ['Âm thanh, hậu cần, in ấn', 2000000, ''],
+    ['Trang trí sảnh', 6000000, 'câu đối, đèn lồng, hoa, góc chụp ảnh', 'trang-tri'],
+    ['Lì xì các cháu', 5000000, '', 'gap-mat'],
+    ['Tất niên, gói bánh chưng', 5000000, 'nguyên liệu, nồi, bếp, củi', 'banh-chung'],
+    ['Âm thanh, hậu cần, in ấn', 2000000, '', 'am-thanh'],
     ['Dự phòng', 2000000, ''],
   ],
   nt: 'Phân bổ chi là đề xuất để bàn, chốt sau khi cư dân góp ý (hạn 15/1).',

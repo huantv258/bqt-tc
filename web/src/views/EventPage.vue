@@ -1,12 +1,19 @@
 <script setup>
 import { computed } from 'vue'
 import MoneyRow from '../components/MoneyRow.vue'
-import { vnd, totals } from '../data/index.js'
+import StatusTag from '../components/StatusTag.vue'
+import { vnd, totals, STATUS } from '../data/index.js'
 
 // Dùng chung cho Noel, Tết, Quỹ bảo trì: dữ liệu nằm trong src/data
 const props = defineProps({ e: Object })
 const t = computed(() => totals(props.e))
 const max = computed(() => Math.max(...[...props.e.thu, ...props.e.chi].map(x => Math.abs(x[1]))))
+const byId = computed(() => Object.fromEntries(props.e.hm.map(h => [h.id, h])))
+const link = id => `/${props.e.slug}/${id}`
+// Đếm số hạng mục theo trạng thái, theo thứ tự trong STATUS
+const counts = computed(() => Object.keys(STATUS)
+  .map(k => ({ k, n: props.e.hm.filter(h => h.tt === k).length }))
+  .filter(x => x.n))
 </script>
 
 <template>
@@ -32,18 +39,28 @@ const max = computed(() => Math.max(...[...props.e.thu, ...props.e.chi].map(x =>
               <dl class="kv"><template v-for="x in e.ov" :key="x[0]"><dt>{{ x[0] }}</dt><dd>{{ x[1] }}</dd></template></dl>
             </div>
             <div class="tl">
-              <i v-for="x in e.tl" :key="x[0] + x[1]" :class="{ k: x[2] }"><b>{{ x[0] }}</b><span>{{ x[1] }}</span></i>
+              <template v-for="x in e.tl" :key="x.moc + (x.hm || x.ten)">
+                <RouterLink v-if="x.hm" :to="link(x.hm)" class="ti" :class="{ k: x.k }">
+                  <b>{{ x.moc }}</b><span>{{ byId[x.hm].ten }}</span><StatusTag :tt="byId[x.hm].tt" />
+                </RouterLink>
+                <div v-else class="ti" :class="{ k: x.k }"><b>{{ x.moc }}</b><span>{{ x.ten }}</span></div>
+              </template>
             </div>
           </div>
         </div>
 
         <div id="chi-tiet" class="sec">
           <h3><em>Phần 2</em>{{ e.wkTitle }}</h3>
+          <p class="cnt">{{ e.hm.length }} hạng mục<template v-for="c in counts" :key="c.k"> · <StatusTag :tt="c.k" /> {{ c.n }}</template></p>
           <table class="stack">
-            <thead><tr><th v-for="c in e.wkCols" :key="c">{{ c }}</th></tr></thead>
+            <thead><tr><th v-for="c in e.wkCols" :key="c">{{ c }}</th><th>Trạng thái</th></tr></thead>
             <tbody>
-              <tr v-for="r in e.wk" :key="r[0]">
-                <td v-for="(c, i) in r" :key="i" :data-l="e.wkCols[i]" :class="{ eq: i === r.length - 1 }">{{ c }}</td>
+              <tr v-for="h in e.hm" :key="h.id">
+                <td :data-l="e.wkCols[0]"><RouterLink :to="link(h.id)" class="hl">{{ h.ten }}</RouterLink></td>
+                <td :data-l="e.wkCols[1]">{{ h.tg }}</td>
+                <td :data-l="e.wkCols[2]">{{ h.pt }}</td>
+                <td :data-l="e.wkCols[3]" class="eq">{{ h.tb }}</td>
+                <td data-l="Trạng thái"><StatusTag :tt="h.tt" /></td>
               </tr>
             </tbody>
           </table>
@@ -62,3 +79,15 @@ const max = computed(() => Math.max(...[...props.e.thu, ...props.e.chi].map(x =>
     </section>
   </div>
 </template>
+
+<style scoped>
+.ti{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg2);border-radius:10px;padding:9px 12px;border-left:3px solid var(--line);text-decoration:none}
+.ti.k{border-left-color:var(--ac)}
+.ti b{color:var(--ac);font-weight:600}
+a.ti:hover{background:#1c4433}
+a.ti:hover span{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px){.ti{grid-template-columns:minmax(0,1fr) auto}.ti b{grid-column:1/-1}}
+.cnt{margin:-4px 0 6px;color:var(--ink2);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.hl{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--ac)}
+.hl:hover{color:var(--ac)}
+</style>

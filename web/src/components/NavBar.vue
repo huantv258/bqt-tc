@@ -8,7 +8,7 @@ const route = useRoute()
 const open = ref(null)
 const nav = ref(null)
 
-const isActive = g => g.items.some(i => i.to.split('#')[0] === route.path)
+const isActive = g => g.items.some(i => { const p = i.to.split('#')[0]; return route.path === p || route.path.startsWith(p + '/') })
 const toggle = key => { open.value = open.value === key ? null : key }
 const close = () => { open.value = null }
 

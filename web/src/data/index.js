@@ -29,6 +29,18 @@ export const MENU = [
   },
 ]
 
+// Trạng thái hạng mục: mã dùng trong dữ liệu (tt) → nhãn và màu
+export const STATUS = {
+  xong: { label: 'Hoàn thành', color: 'var(--grn)' },
+  dang: { label: 'Đang thực hiện', color: 'var(--gold)' },
+  cho: { label: 'Chưa bắt đầu', color: 'var(--ink2)' },
+  'cho-qd': { label: 'Chờ quyết định', color: 'var(--pink)' },
+  hoan: { label: 'Tạm hoãn', color: 'var(--red)' },
+}
+
+// Nhóm menu chứa một trang (dùng cho đường dẫn breadcrumb)
+export const groupOf = page => MENU.find(g => g.items.some(i => i.page === page))
+
 export const vnd = n => n.toLocaleString('vi-VN') + ' ₫'
 const sum = list => list.reduce((a, x) => a + x[1], 0)
 

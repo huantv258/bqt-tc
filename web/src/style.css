@@ -31,10 +31,6 @@ h1{font-size:clamp(34px,5.4vw,52px)}
 .kv{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 12px;margin:0}
 .kv dt{color:var(--ink2)}.kv dd{margin:0;font-weight:500}
 .tl{display:flex;flex-direction:column;gap:8px}
-.tl i{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;font-style:normal;background:var(--bg2);border-radius:10px;padding:9px 12px;border-left:3px solid var(--line)}
-.tl i.k{border-left-color:var(--ac)}
-.tl b{color:var(--ac);font-weight:600}
-@media(max-width:480px){.tl i{grid-template-columns:minmax(0,1fr);gap:0}}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--ink2);font-weight:500;font-size:14px}
