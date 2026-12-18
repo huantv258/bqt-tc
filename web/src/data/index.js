@@ -38,8 +38,23 @@ export const STATUS = {
   hoan: { label: 'Tạm hoãn', color: 'var(--red)' },
 }
 
-// Nhóm menu chứa một trang (dùng cho đường dẫn breadcrumb)
-export const groupOf = page => MENU.find(g => g.items.some(i => i.page === page))
+// Mọi hạng mục của một trang (gộp từ các giai đoạn)
+export const itemsOf = e => e.gd.flatMap(g => g.hm || [])
+
+// Tiến độ: số hạng mục hoàn thành / tổng
+export function progress(list) {
+  const n = list.length, xong = list.filter(h => h.tt === 'xong').length
+  return { n, xong, pct: n ? xong / n : 0 }
+}
+
+// Trạng thái của cả giai đoạn, suy từ các hạng mục bên trong
+export function phaseStatus(list) {
+  if (!list.length) return null
+  if (list.every(h => h.tt === 'xong')) return 'xong'
+  if (list.some(h => h.tt === 'xong' || h.tt === 'dang')) return 'dang'
+  if (list.every(h => h.tt === 'hoan')) return 'hoan'
+  return 'cho'
+}
 
 export const vnd = n => n.toLocaleString('vi-VN') + ' ₫'
 const sum = list => list.reduce((a, x) => a + x[1], 0)

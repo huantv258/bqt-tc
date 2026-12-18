@@ -8,27 +8,27 @@ export default {
     ['Mục đích', 'Không khí Tết ở sảnh, gắn kết cư dân, lì xì các cháu'],
     ['Địa điểm', 'Sảnh tầng 1; khu nấu bánh ngoài trời'],
     ['Phụ trách', 'Ban Quản trị, cùng tổ cư dân tình nguyện'],
-    ['Kinh phí', 'Quỹ đã nhận 20 triệu; cây đào do BQL cấp'],
   ],
-  tl: [
-    { moc: 'Đến 15/1', hm: 'gop-y' },
-    { moc: '30/1 · Ông Táo', hm: 'trang-tri', k: 1 },
-    { moc: 'Chủ nhật 31/1', hm: 'banh-chung', k: 1 },
-    { moc: '4 – 10/2', ten: 'Kỳ nghỉ Tết 7 ngày' },
-    { moc: 'Chủ nhật 14/2', hm: 'gap-mat', k: 1 },
-    { moc: 'Chủ nhật 7/3', hm: 'cong-khai' },
-  ],
-  wkTitle: 'Hạng mục chi tiết',
-  wkCols: ['Hạng mục', 'Thời gian', 'Phụ trách', 'Thiết bị, vật tư'],
-  hm: [
-    { id: 'gop-y', ten: 'Ý tưởng góp ý của cư dân', tg: 'Đến 15/1', pt: 'Cư dân; BQT tổng hợp', tb: 'Nhóm cư dân, bảng tổng hợp ý kiến', tt: 'dang' },
-    { id: 'trang-tri', ten: 'Trang trí sảnh & cây đào', tg: '25 – 30/1', pt: 'BQT + 3 – 4 cư dân', tb: 'Câu đối, đèn lồng, hoa, góc chụp ảnh, cây đào; thang, dây điện, ổ cắm', tt: 'cho', gc: 'Cây đào do BQL cấp, nhận ngày 30/1' },
-    { id: 'nguyen-lieu', ten: 'Nguyên liệu bánh chưng', tg: '29 – 30/1', pt: '2 người', tb: 'Lá dong, gạo nếp, đậu xanh, thịt, lạt, khuôn', tt: 'cho' },
-    { id: 'banh-chung', ten: 'Tất niên & gói bánh chưng', tg: '31/1, 8h – 12h', pt: 'Cư dân đăng ký', tb: 'Bàn ghế, mâm, khăn; bàn trà bánh cho tất niên', tt: 'cho' },
-    { id: 'truc-bep', ten: 'Ca trực luộc bánh', tg: '31/1 chiều – 1/2 sáng', pt: 'Trực luân phiên 2 người/ca', tb: 'Nồi lớn, bếp đặt ngoài trời xa sảnh, bình chữa cháy', tt: 'cho' },
-    { id: 'gap-mat', ten: 'Gặp mặt đầu xuân & lì xì', tg: '14/2, 9h – 11h', pt: 'BQT', tb: 'Phong bao lì xì, loa, micro, trà bánh', tt: 'cho' },
-    { id: 'am-thanh', ten: 'Âm thanh & ấn phẩm', tg: 'Cả dịp Tết', pt: '1 người', tb: 'Loa kéo, nhạc Xuân, in danh sách lì xì, biển chỉ dẫn', tt: 'cho' },
-    { id: 'cong-khai', ten: 'Tổng kết & công khai thu chi', tg: '7/3', pt: 'BQT', tb: 'Sổ thu chi, hóa đơn, bảng công khai', tt: 'cho' },
+  cot: { tg: 'Thời gian', pt: 'Phụ trách', tb: 'Thiết bị, vật tư' },
+  wkTitle: 'Hạng mục theo giai đoạn',
+  gd: [
+    { id: 'chuan-bi', ten: 'Chuẩn bị', moc: 'Đến 30/1 · Ông Táo', k: 1, hm: [
+      { id: 'gop-y', ten: 'Ý tưởng góp ý của cư dân', tg: 'Đến 15/1', pt: 'Cư dân; BQT tổng hợp', tb: 'Nhóm cư dân, bảng tổng hợp ý kiến', tt: 'dang' },
+      { id: 'trang-tri', ten: 'Trang trí sảnh & cây đào', tg: '25 – 30/1', pt: 'BQT + 3 – 4 cư dân', tb: 'Câu đối, đèn lồng, hoa, góc chụp ảnh, cây đào; thang, dây điện, ổ cắm', tt: 'cho', gc: 'Cây đào do BQL cấp, nhận ngày 30/1' },
+      { id: 'nguyen-lieu', ten: 'Nguyên liệu bánh chưng', tg: '29 – 30/1', pt: '2 người', tb: 'Lá dong, gạo nếp, đậu xanh, thịt, lạt, khuôn', tt: 'cho' },
+      { id: 'am-thanh', ten: 'Âm thanh & ấn phẩm', tg: 'Cả dịp Tết', pt: '1 người', tb: 'Loa kéo, nhạc Xuân, in danh sách lì xì, biển chỉ dẫn', tt: 'cho' },
+    ] },
+    { id: 'tat-nien', ten: 'Tất niên & bánh chưng', moc: 'Chủ nhật 31/1', k: 1, hm: [
+      { id: 'banh-chung', ten: 'Tất niên & gói bánh chưng', tg: '31/1, 8h – 12h', pt: 'Cư dân đăng ký', tb: 'Bàn ghế, mâm, khăn; bàn trà bánh cho tất niên', tt: 'cho' },
+      { id: 'truc-bep', ten: 'Ca trực luộc bánh', tg: '31/1 chiều – 1/2 sáng', pt: 'Trực luân phiên 2 người/ca', tb: 'Nồi lớn, bếp đặt ngoài trời xa sảnh, bình chữa cháy', tt: 'cho' },
+    ] },
+    { moc: '4 – 10/2', ten: 'Kỳ nghỉ Tết 7 ngày', note: 1 },
+    { id: 'dau-xuan', ten: 'Gặp mặt đầu xuân', moc: 'Chủ nhật 14/2', k: 1, hm: [
+      { id: 'gap-mat', ten: 'Gặp mặt đầu xuân & lì xì', tg: '14/2, 9h – 11h', pt: 'BQT', tb: 'Phong bao lì xì, loa, micro, trà bánh', tt: 'cho' },
+    ] },
+    { id: 'tong-ket', ten: 'Tổng kết', moc: 'Chủ nhật 7/3', hm: [
+      { id: 'cong-khai', ten: 'Tổng kết & công khai thu chi', tg: '7/3', pt: 'BQT', tb: 'Sổ thu chi, hóa đơn, bảng công khai', tt: 'cho' },
+    ] },
   ],
   thu: [
     ['Quỹ Tết đã nhận', 20000000, ''],

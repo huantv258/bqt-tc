@@ -1,12 +1,12 @@
 // Noel 2026 — từ "Kế hoạch Noel 2026 TC3.html"
 //
-// hm: các hạng mục. Mỗi hạng mục có trang chi tiết riêng: /noel-2026/<id>
-//   id   mã trên đường dẫn (không dấu, gạch nối)   ten  tên hạng mục, dạng danh từ
-//   tg   thời gian   pt  phụ trách   tb  thiết bị, vật tư   tt  trạng thái (xem STATUS trong index.js)
-//   gc   ghi chú (không bắt buộc)
-// tl: mốc của Kế hoạch tổng quan. { moc, hm: id hạng mục, k: mốc quan trọng } hoặc { moc, ten } nếu không gắn hạng mục.
+// gd: các giai đoạn của kế hoạch tổng quan, mỗi giai đoạn gom các hạng mục của nó.
+//   { id, ten, moc, k: giai đoạn chính, hm: [hạng mục] }   hoặc { moc, ten, note: 1 } cho mốc chỉ để xem (ngày nghỉ…)
+// Hạng mục: id (dùng trong link /noel-2026/<id>), ten (danh từ), tg thời gian, pt phụ trách,
+//   tb thiết bị/vật tư, tt trạng thái (STATUS trong index.js), gc ghi chú (không bắt buộc)
+// cot: nhãn cho tg, pt, tb
 // thu/chi: [nội dung, số tiền (âm = giảm trừ), ghi chú, id hạng mục liên quan]
-// anh: ảnh Khoảnh khắc cuối trang. File đặt trong web/public/khoanh-khac/<slug>/; w, h là kích thước ảnh.
+// anh: ảnh Khoảnh khắc. File trong web/public/khoanh-khac/<slug>/; w, h là kích thước ảnh.
 export default {
   slug: 'noel-2026', nav: 'Noel 2026', tab: 'Kế hoạch Noel 2026 TC3', accent: 'var(--gold)',
   title: 'Noel 2026 cho cư dân TC3',
@@ -15,30 +15,28 @@ export default {
     ['Mục đích', 'Ông già Noel phát quà, kẹo cho các cháu'],
     ['Địa điểm', 'Sảnh chờ tầng 1, cạnh cây thông'],
     ['Phụ trách', 'Ban Quản trị, cùng phụ huynh hỗ trợ'],
-    ['Kinh phí', 'Nhận từ BQT 17.900.000 ₫'],
   ],
-  tl: [
-    { moc: '15/12', hm: 'trang-tri', k: 1 },
-    { moc: '18 – 21/12', hm: 'mua-sam' },
-    { moc: '18 – 21/12', hm: 'nguoi-ho-tro' },
-    { moc: '22 – 23/12 · 19h – 21h', hm: 'nhan-qua', k: 1 },
-    { moc: '24/12 · 19h – 22h', hm: 'phat-qua', k: 1 },
-    { moc: '24/12 · 21h', hm: 'phao-hoa' },
-    { moc: '25 – 31/12', hm: 'cong-khai' },
-  ],
-  wkTitle: 'Hạng mục chi tiết',
-  wkCols: ['Hạng mục', 'Thời gian', 'Phụ trách', 'Thiết bị, vật tư'],
-  hm: [
-    { id: 'trang-tri', ten: 'Cây thông & trang trí sảnh', tg: '15/12', pt: 'BQT', tb: 'Cây thông, đèn, hộp quà trang trí, vòng nguyệt quế, dây điện, ổ cắm', tt: 'xong' },
-    { id: 'mua-sam', ten: 'Vật tư & trang phục', tg: '18 – 21/12', pt: 'BQT', tb: '2 bộ trang phục ông già Noel, kẹo khoảng 100 phần, mũ Noel, túi, thẻ tên', tt: 'dang' },
-    { id: 'nguoi-ho-tro', ten: 'Danh sách người hỗ trợ', tg: '18 – 21/12', pt: 'BQT', tb: 'Phân công phụ huynh trực quầy nhận quà, phát quà, âm thanh, dọn dẹp', tt: 'dang' },
-    { id: 'nhan-qua', ten: 'Quầy tiếp nhận quà', tg: '22 – 23/12, 19h – 21h', pt: 'Lễ tân + 2 phụ huynh mỗi tối', tb: 'Bàn, sổ ghi, phiếu số 2 liên, bút, băng dính. Quà cần kín, ghi tên bé, căn hộ, SĐT', tt: 'cho' },
-    { id: 'mat-bang', ten: 'Mặt bằng sảnh', tg: '24/12, 18h – 19h', pt: 'BQT', tb: '2 bàn dài, biển chỉ dẫn theo tòa/tầng, dây ngăn', tt: 'cho' },
-    { id: 'phat-qua', ten: 'Chương trình phát quà', tg: '24/12, 19h – 22h', pt: '1 – 2 ông già Noel + 4 – 6 phụ huynh', tb: 'Danh sách quà, micro không dây', tt: 'cho', gc: 'Kết thúc trước 22h' },
-    { id: 'am-thanh', ten: 'Hệ thống âm thanh', tg: '24/12, 18h – 22h', pt: '1 người', tb: 'Loa kéo sạc đầy, điện thoại có sẵn nhạc, ổ cắm dài', tt: 'cho' },
-    { id: 'phao-hoa', ten: 'Pháo hoa', tg: '24/12, 21h', pt: '1 người phụ trách', tb: 'Pháo hoa không tiếng nổ, bình chữa cháy, dây ngăn; bắn ngoài trời', tt: 'cho-qd', gc: 'Chỉ thực hiện nếu cư dân ủng hộ' },
-    { id: 've-sinh', ten: 'Vệ sinh sau sự kiện', tg: '24/12, 22h', pt: 'BQT + phụ huynh', tb: 'Túi rác; quà sót giữ tại lễ tân đến 25/12', tt: 'cho' },
-    { id: 'cong-khai', ten: 'Công khai thu chi & hoàn ứng', tg: '25 – 31/12', pt: 'BQT', tb: 'Sổ thu chi, hóa đơn, bảng công khai', tt: 'cho' },
+  cot: { tg: 'Thời gian', pt: 'Phụ trách', tb: 'Thiết bị, vật tư' },
+  wkTitle: 'Hạng mục theo giai đoạn',
+  gd: [
+    { id: 'chuan-bi', ten: 'Chuẩn bị', moc: '15 – 21/12', k: 1, hm: [
+      { id: 'trang-tri', ten: 'Cây thông & trang trí sảnh', tg: '15/12', pt: 'BQT', tb: 'Cây thông, đèn, hộp quà trang trí, vòng nguyệt quế, dây điện, ổ cắm', tt: 'xong' },
+      { id: 'mua-sam', ten: 'Vật tư & trang phục', tg: '18 – 21/12', pt: 'BQT', tb: '2 bộ trang phục ông già Noel, kẹo khoảng 100 phần, mũ Noel, túi, thẻ tên', tt: 'dang' },
+      { id: 'nguoi-ho-tro', ten: 'Danh sách người hỗ trợ', tg: '18 – 21/12', pt: 'BQT', tb: 'Phân công phụ huynh trực quầy nhận quà, phát quà, âm thanh, dọn dẹp', tt: 'dang' },
+    ] },
+    { id: 'nhan-qua', ten: 'Tiếp nhận quà', moc: '22 – 23/12 · 19h – 21h', k: 1, hm: [
+      { id: 'nhan-qua', ten: 'Quầy tiếp nhận quà', tg: '22 – 23/12, 19h – 21h', pt: 'Lễ tân + 2 phụ huynh mỗi tối', tb: 'Bàn, sổ ghi, phiếu số 2 liên, bút, băng dính. Quà cần kín, ghi tên bé, căn hộ, SĐT', tt: 'cho' },
+    ] },
+    { id: 'dem-noel', ten: 'Đêm Noel', moc: '24/12 · 18h – 22h', k: 1, hm: [
+      { id: 'mat-bang', ten: 'Mặt bằng sảnh', tg: '24/12, 18h – 19h', pt: 'BQT', tb: '2 bàn dài, biển chỉ dẫn theo tòa/tầng, dây ngăn', tt: 'cho' },
+      { id: 'am-thanh', ten: 'Hệ thống âm thanh', tg: '24/12, 18h – 22h', pt: '1 người', tb: 'Loa kéo sạc đầy, điện thoại có sẵn nhạc, ổ cắm dài', tt: 'cho' },
+      { id: 'phat-qua', ten: 'Chương trình phát quà', tg: '24/12, 19h – 22h', pt: '1 – 2 ông già Noel + 4 – 6 phụ huynh', tb: 'Danh sách quà, micro không dây', tt: 'cho', gc: 'Kết thúc trước 22h' },
+      { id: 'phao-hoa', ten: 'Pháo hoa', tg: '24/12, 21h', pt: '1 người phụ trách', tb: 'Pháo hoa không tiếng nổ, bình chữa cháy, dây ngăn; bắn ngoài trời', tt: 'cho-qd', gc: 'Chỉ thực hiện nếu cư dân ủng hộ' },
+      { id: 've-sinh', ten: 'Vệ sinh sau sự kiện', tg: '24/12, 22h', pt: 'BQT + phụ huynh', tb: 'Túi rác; quà sót giữ tại lễ tân đến 25/12', tt: 'cho' },
+    ] },
+    { id: 'tong-ket', ten: 'Tổng kết', moc: '25 – 31/12', hm: [
+      { id: 'cong-khai', ten: 'Công khai thu chi & hoàn ứng', tg: '25 – 31/12', pt: 'BQT', tb: 'Sổ thu chi, hóa đơn, bảng công khai', tt: 'cho' },
+    ] },
   ],
   thu: [
     ['Kinh phí nhận từ BQT', 17900000, ''],

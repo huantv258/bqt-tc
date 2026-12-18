@@ -1,10 +1,12 @@
 <script setup>
-import { MENU, vnd, totals } from '../data/index.js'
+import { MENU, vnd, totals, progress, itemsOf } from '../data/index.js'
 
-// Trang chủ chia đúng 2 phần như menu. Mục nào có trang dữ liệu (page) thì hiện số thu chi.
+// Trang chủ chia đúng 2 phần như menu, mỗi trang một thẻ (bỏ các mục chỉ trỏ tới một phần trong trang).
+// Thẻ có trang dữ liệu thì hiện thu chi và tiến độ hạng mục.
 const groups = MENU.map(g => ({
   ...g,
-  items: g.items.map(i => ({ ...i, t: i.page ? totals(i.page) : null })),
+  items: g.items.filter(i => !i.to.includes('#'))
+    .map(i => ({ ...i, t: i.page ? totals(i.page) : null, p: i.page ? progress(itemsOf(i.page)) : null })),
 }))
 </script>
 
@@ -27,6 +29,7 @@ const groups = MENU.map(g => ({
             <dt>{{ i.page.est ? 'Chi thực tế' : 'Chi' }}</dt><dd>{{ vnd(i.t.ac) }}</dd>
             <dt>Quỹ còn lại</dt><dd class="q">{{ vnd(i.t.q) }}</dd>
           </dl>
+          <div v-if="i.p" class="pg"><i><b :style="{ width: i.p.pct * 100 + '%' }"></b></i><span>{{ i.p.xong }}/{{ i.p.n }} hạng mục xong</span></div>
         </RouterLink>
       </div>
     </div>
@@ -38,7 +41,7 @@ const groups = MENU.map(g => ({
 .gh{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;border-bottom:3px solid var(--ac);padding-bottom:10px;margin-bottom:16px}
 .gh h2{font-size:clamp(26px,3.6vw,36px)}
 .gh span{color:var(--ink2)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 .hc{display:block;text-decoration:none;background:var(--bg2);border-radius:14px;padding:18px 20px;border-top:4px solid var(--ac);transition:transform .15s}
 .hc:hover{transform:translateY(-2px)}
@@ -47,4 +50,7 @@ const groups = MENU.map(g => ({
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:15px}
 dt{color:var(--ink2)}dd{margin:0;text-align:end;font-weight:600;font-variant-numeric:tabular-nums}
 dd.t{color:var(--grn)}dd.q{color:var(--ac)}
+.pg{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--ink2)}
+.pg i{flex:1;height:5px;border-radius:3px;background:var(--bg3);overflow:hidden}
+.pg b{display:block;height:100%;background:var(--grn)}
 </style>
