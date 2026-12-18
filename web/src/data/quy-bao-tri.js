@@ -1,5 +1,5 @@
 // Quỹ bảo trì phần sở hữu chung — trang mới.
-// Hạng mục và lịch là khung đề xuất; số tiền đang để 0, BQT điền theo sổ quỹ.
+// Hạng mục và lịch là khung đề xuất. Số dư quỹ 200 tỷ; các khoản khác để 0, BQT điền theo sổ quỹ.
 // est: 1 = các khoản chi còn là dự kiến, chưa trừ vào quỹ. Khi đã chi thật, bỏ est.
 export default {
   slug: 'quy-bao-tri', nav: 'Quỹ bảo trì', tab: 'Quỹ bảo trì TC3', accent: 'var(--sky)', est: 1,
@@ -7,7 +7,7 @@ export default {
   sub: 'Kinh phí bảo trì phần sở hữu chung · kế hoạch năm 2027',
   ov: [
     ['Mục đích', 'Bảo trì phần sở hữu chung: thang máy, PCCC, cấp thoát nước, điện, mái, tường'],
-    ['Nguồn quỹ', 'Kinh phí bảo trì 2% giá trị căn hộ do chủ đầu tư bàn giao, cùng lãi tiền gửi'],
+    ['Nguồn quỹ', 'Kinh phí bảo trì 2% giá trị căn hộ do chủ đầu tư bàn giao, thu quảng cáo và lãi tiền gửi'],
     ['Quản lý', 'Ban Quản trị, tài khoản riêng tại ngân hàng'],
     ['Công khai', 'Báo cáo tại Hội nghị nhà chung cư và công khai 6 tháng một lần'],
   ],
@@ -31,7 +31,8 @@ export default {
     ['Camera, cửa từ', 'Khi hỏng; rà soát 6 tháng', 'Đơn vị an ninh', 'Thay camera hỏng, đầu ghi, đầu đọc thẻ'],
   ],
   thu: [
-    ['Số dư quỹ đầu năm 2027', 0, 'chờ cập nhật theo sổ quỹ'],
+    ['Số dư quỹ đầu năm 2027', 200000000000, ''],
+    ['Thu quảng cáo', 0, 'màn hình thang máy, sảnh, bảng tin; chờ cập nhật'],
     ['Lãi tiền gửi', 0, 'chờ cập nhật'],
   ],
   chi: [
@@ -42,5 +43,5 @@ export default {
     ['Chống thấm, sửa chữa chung', 0, ''],
     ['Dự phòng sự cố', 0, ''],
   ],
-  nt: 'Hạng mục và lịch là khung đề xuất; số tiền chờ BQT cập nhật theo sổ quỹ và hợp đồng bảo trì.',
+  nt: 'Hạng mục và lịch là khung đề xuất; thu quảng cáo, lãi tiền gửi và các khoản chi chờ BQT cập nhật theo sổ quỹ và hợp đồng.',
 }

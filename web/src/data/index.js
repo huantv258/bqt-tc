@@ -2,9 +2,32 @@ import noel from './noel.js'
 import tet from './tet.js'
 import quyBaoTri from './quy-bao-tri.js'
 
-// Thứ tự ở đây là thứ tự trên thanh menu và trang chủ
+// Mọi trang chi tiết (mỗi trang một route /slug)
 export const PAGES = [noel, tet, quyBaoTri]
 export { noel, tet, quyBaoTri }
+
+// Menu 2 nhóm chính. Thêm trang mới: tạo file dữ liệu, thêm vào PAGES và vào items của nhóm.
+// Mục có dấu # trỏ tới một phần trong trang (tong-quan, chi-tiet, thu-chi).
+export const MENU = [
+  {
+    key: 'tai-chinh', label: 'Tài chính & bảo trì', accent: 'var(--sky)',
+    desc: 'Quỹ bảo trì, vận hành và bảo trì phần sở hữu chung',
+    items: [
+      { to: '/' + quyBaoTri.slug, label: 'Quỹ bảo trì', hint: 'Tổng quan quỹ và lịch bảo trì', page: quyBaoTri },
+      { to: '/' + quyBaoTri.slug + '#chi-tiet', label: 'Vận hành & bảo trì chi tiết', hint: 'Hạng mục, chu kỳ, đơn vị thực hiện' },
+      { to: '/' + quyBaoTri.slug + '#thu-chi', label: 'Thu chi quỹ', hint: 'Số dư, thu quảng cáo, các khoản chi' },
+    ],
+  },
+  {
+    key: 'su-kien', label: 'Kế hoạch sự kiện năm', accent: 'var(--gold)',
+    desc: 'Các dịp lễ, hoạt động cộng đồng và thu chi từng sự kiện',
+    items: [
+      { to: '/nam-2027', label: 'Lịch cả năm 2027', hint: 'Từ Noel 2026 đến hết 2027' },
+      { to: '/' + noel.slug, label: noel.nav, hint: noel.sub, page: noel },
+      { to: '/' + tet.slug, label: tet.nav, hint: tet.sub, page: tet },
+    ],
+  },
+]
 
 export const vnd = n => n.toLocaleString('vi-VN') + ' ₫'
 const sum = list => list.reduce((a, x) => a + x[1], 0)

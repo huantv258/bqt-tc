@@ -25,7 +25,7 @@ const max = computed(() => Math.max(...[...props.e.thu, ...props.e.chi].map(x =>
 
     <section class="band" style="padding-top:8px">
       <div class="wrap">
-        <div class="sec">
+        <div id="tong-quan" class="sec">
           <h3><em>Phần 1</em>Kế hoạch tổng quan</h3>
           <div class="ov">
             <div class="card">
@@ -37,7 +37,7 @@ const max = computed(() => Math.max(...[...props.e.thu, ...props.e.chi].map(x =>
           </div>
         </div>
 
-        <div class="sec">
+        <div id="chi-tiet" class="sec">
           <h3><em>Phần 2</em>{{ e.wkTitle }}</h3>
           <table class="stack">
             <thead><tr><th v-for="c in e.wkCols" :key="c">{{ c }}</th></tr></thead>
@@ -49,7 +49,7 @@ const max = computed(() => Math.max(...[...props.e.thu, ...props.e.chi].map(x =>
           </table>
         </div>
 
-        <div class="sec">
+        <div id="thu-chi" class="sec">
           <h3><em>Phần 3</em>Thu &amp; chi</h3>
           <div class="tc">
             <div class="card in"><h4>Thu <span>{{ vnd(t.ti) }}</span></h4><MoneyRow v-for="x in e.thu" :key="x[0]" :x="x" :max="max" color="var(--grn)" /></div>

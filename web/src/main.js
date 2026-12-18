@@ -18,7 +18,7 @@ const routes = [
 const router = createRouter({
   history: createWebHashHistory(),
   routes,
-  scrollBehavior: () => ({ top: 0 }),
+  scrollBehavior: to => (to.hash ? { el: to.hash, top: 72, behavior: 'smooth' } : { top: 0 }),
 })
 router.afterEach(to => { document.title = to.meta.title || 'Ban Quản trị TC3' })
 

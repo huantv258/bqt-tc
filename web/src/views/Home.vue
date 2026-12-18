@@ -1,41 +1,48 @@
 <script setup>
-import { PAGES, vnd, totals } from '../data/index.js'
-const cards = PAGES.map(p => ({ p, t: totals(p) }))
+import { MENU, vnd, totals } from '../data/index.js'
+
+// Trang chủ chia đúng 2 phần như menu. Mục nào có trang dữ liệu (page) thì hiện số thu chi.
+const groups = MENU.map(g => ({
+  ...g,
+  items: g.items.map(i => ({ ...i, t: i.page ? totals(i.page) : null })),
+}))
 </script>
 
 <template>
   <header class="band">
     <div class="wrap">
       <h1>Ban Quản trị tòa TC3</h1>
-      <p class="sub">Kế hoạch hoạt động, thu chi và quỹ bảo trì của cư dân</p>
+      <p class="sub">Tài chính, bảo trì và kế hoạch sự kiện của cư dân</p>
     </div>
   </header>
-  <section class="band" style="padding-top:0">
-    <div class="wrap grid">
-      <RouterLink to="/nam-2027" class="hc wide">
-        <h2>Kế hoạch năm 2027</h2>
-        <p>Từ Noel 2026 đến hết 2027: các dịp lễ, ngày nghỉ và thu chi từng sự kiện</p>
-      </RouterLink>
-      <RouterLink v-for="c in cards" :key="c.p.slug" :to="'/' + c.p.slug" class="hc" :style="{ '--ac': c.p.accent }">
-        <h2>{{ c.p.nav }}</h2>
-        <p>{{ c.p.sub }}</p>
-        <dl>
-          <dt>Thu</dt><dd class="t">{{ vnd(c.t.ti) }}</dd>
-          <dt>{{ c.p.est ? 'Chi thực tế' : 'Chi' }}</dt><dd>{{ vnd(c.t.ac) }}</dd>
-          <dt>Quỹ còn lại</dt><dd class="q">{{ vnd(c.t.q) }}</dd>
-        </dl>
-      </RouterLink>
+  <section v-for="g in groups" :key="g.key" class="band grp" :style="{ '--ac': g.accent }">
+    <div class="wrap">
+      <div class="gh"><h2>{{ g.label }}</h2><span>{{ g.desc }}</span></div>
+      <div class="grid">
+        <RouterLink v-for="i in g.items" :key="i.to" :to="i.to" class="hc">
+          <h3>{{ i.label }}</h3>
+          <p>{{ i.hint }}</p>
+          <dl v-if="i.t">
+            <dt>Thu</dt><dd class="t">{{ vnd(i.t.ti) }}</dd>
+            <dt>{{ i.page.est ? 'Chi thực tế' : 'Chi' }}</dt><dd>{{ vnd(i.t.ac) }}</dd>
+            <dt>Quỹ còn lại</dt><dd class="q">{{ vnd(i.t.q) }}</dd>
+          </dl>
+        </RouterLink>
+      </div>
     </div>
   </section>
 </template>
 
 <style scoped>
+.grp{padding-top:0}
+.gh{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;border-bottom:3px solid var(--ac);padding-bottom:10px;margin-bottom:16px}
+.gh h2{font-size:clamp(26px,3.6vw,36px)}
+.gh span{color:var(--ink2)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 .hc{display:block;text-decoration:none;background:var(--bg2);border-radius:14px;padding:18px 20px;border-top:4px solid var(--ac);transition:transform .15s}
 .hc:hover{transform:translateY(-2px)}
-.wide{grid-column:1/-1;--ac:var(--grn)}
-.hc h2{font-size:26px;color:var(--ac)}
+.hc h3{font-size:22px;color:var(--ac)}
 .hc p{color:var(--ink2);margin:6px 0 12px;font-size:15px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:15px}
 dt{color:var(--ink2)}dd{margin:0;text-align:end;font-weight:600;font-variant-numeric:tabular-nums}
