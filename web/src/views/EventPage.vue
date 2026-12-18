@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import MoneyRow from '../components/MoneyRow.vue'
 import StatusTag from '../components/StatusTag.vue'
+import MomentGallery from '../components/MomentGallery.vue'
 import { vnd, totals, STATUS } from '../data/index.js'
 
 // Dùng chung cho Noel, Tết, Quỹ bảo trì: dữ liệu nằm trong src/data
@@ -74,6 +75,12 @@ const counts = computed(() => Object.keys(STATUS)
           </div>
           <div class="bal"><span>Quỹ còn lại</span><b>{{ vnd(t.q) }}</b></div>
           <p v-if="e.nt" class="note">{{ e.nt }}</p>
+        </div>
+
+        <!-- Chỉ trang sự kiện có khóa anh (kể cả mảng rỗng) mới có phần này -->
+        <div v-if="e.anh" id="khoanh-khac" class="sec">
+          <h3><em>Phần 4</em>Khoảnh khắc</h3>
+          <MomentGallery :anh="e.anh" />
         </div>
       </div>
     </section>

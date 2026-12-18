@@ -6,6 +6,7 @@
 //   gc   ghi chú (không bắt buộc)
 // tl: mốc của Kế hoạch tổng quan. { moc, hm: id hạng mục, k: mốc quan trọng } hoặc { moc, ten } nếu không gắn hạng mục.
 // thu/chi: [nội dung, số tiền (âm = giảm trừ), ghi chú, id hạng mục liên quan]
+// anh: ảnh Khoảnh khắc cuối trang. File đặt trong web/public/khoanh-khac/<slug>/; w, h là kích thước ảnh.
 export default {
   slug: 'noel-2026', nav: 'Noel 2026', tab: 'Kế hoạch Noel 2026 TC3', accent: 'var(--gold)',
   title: 'Noel 2026 cho cư dân TC3',
@@ -52,4 +53,9 @@ export default {
     ['Trả lại 4 đèn', -1200000, '', 'trang-tri'],
   ],
   nt: 'Quỹ còn lại chuyển sang Tết 2027.',
+  anh: [
+    { src: '/khoanh-khac/noel-2026/cay-thong-sanh.webp', alt: 'Cây thông trang trí tông hồng cam ở sảnh tầng 1', w: 1500, h: 2000 },
+    { src: '/khoanh-khac/noel-2026/be-cu-dan-ben-cay-thong.webp', alt: 'Bé cư dân nhận quà bên cây thông', w: 1500, h: 2000 },
+    { src: '/khoanh-khac/noel-2026/cu-dan-chup-anh.webp', alt: 'Cư dân chụp ảnh lưu niệm bên cây thông', w: 2000, h: 1500 },
+  ],
 }

@@ -44,4 +44,5 @@ export default {
     ['Dự phòng', 2000000, ''],
   ],
   nt: 'Phân bổ chi là đề xuất để bàn, chốt sau khi cư dân góp ý (hạn 15/1).',
+  anh: [],
 }
