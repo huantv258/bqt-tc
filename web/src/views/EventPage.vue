@@ -88,15 +88,15 @@ const phases = computed(() => {
 .st2{font-size:clamp(22px,3vw,30px);margin-bottom:12px}
 .nt{margin:0 0 12px;padding:8px 12px;border:1px dashed var(--line);border-radius:10px;font-size:14px;color:var(--ink2)}
 .nt b{color:var(--ink)}
-.grp{background:var(--bg2);border-radius:14px;margin-bottom:12px;overflow:hidden;scroll-margin-top:var(--stick)}
-.gh{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line)}
-.gn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--bg3);color:var(--ink);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px}
+.grp{background:var(--bg3);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;scroll-margin-top:var(--stick)}
+.gh{display:flex;align-items:center;gap:12px;padding:12px;background:#24533e}
+.gn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
 .gh>div{flex:1;min-width:0}
-.gh b{font-size:17px}
+.gh b{font-size:17px;font-weight:700}
 .gh small{color:var(--ink2);margin-left:10px;font-size:14px}
 .gp{font-size:13px;color:var(--ink2)}
-.it{display:grid;grid-template-columns:minmax(0,1fr) auto 1em;gap:10px;align-items:center;padding:11px 12px;border-top:1px solid var(--line);text-decoration:none;min-height:48px;box-sizing:border-box}
-.it:hover{background:#1c4433}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto 1em;gap:10px;align-items:center;padding:11px 12px 11px 50px;border-top:1px solid var(--line);text-decoration:none;min-height:48px;box-sizing:border-box}
+.it:hover{background:var(--bg2)}
 .it:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 .nm{font-weight:600}
 .nm small{display:block;font-weight:400;color:var(--ink2);font-size:13px}

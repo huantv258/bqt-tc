@@ -5,27 +5,37 @@ import { vnd, totals, noel, tet } from '../data/index.js'
 // Sự kiện có trang riêng (Noel, Tết) lấy thu chi thẳng từ trang đó, nên chỉ cần sửa một chỗ.
 const sh = n => (n ? vnd(n) : '—')
 const monthName = m => 'Tháng ' + m.slice(1)
-const doy = s => { const [d, m] = s.split('/').map(Number); return (Date.UTC(2027, m - 1, d) - Date.UTC(2027, 0, 1)) / 864e5 }
 
-// Kỳ nghỉ lễ 2027: [từ, đến, 't' = Tết]
-const H = [['1/1', '3/1'], ['4/2', '10/2', 't'], ['16/4', '18/4'], ['30/4', '3/5'], ['27/7', '27/7'], ['2/9', '5/9']]
-const bars = H.map(h => { const a = doy(h[0]), b = doy(h[1]) + 1; return { t: h[2], left: (a / 365 * 100).toFixed(2) + '%', width: ((b - a) / 365 * 100).toFixed(2) + '%' } })
-
-// Mỗi tháng: m, y (năm nếu khác 2027), h: [ngày nghỉ], a: [thời gian, sự kiện, trang dữ liệu nếu có]
+// Mỗi tháng: m, y (năm nếu khác 2027),
+//   h: [thời gian, ngày nghỉ, ngày đặt chấm trên dải năm]
+//   a: [thời gian, sự kiện, trang dữ liệu (hoặc null), ngày đặt chấm trên dải năm]
 const M = [
-  { m: 'T12', y: '2026', a: [['15/12 – 01/2027', 'Noel 2026', noel]] },
-  { m: 'T1', h: [['1 – 3/1', 'Tết Dương lịch, 3 ngày']], a: [] },
-  { m: 'T2', h: [['4 – 10/2', 'Tết Nguyên đán, 7 ngày']], a: [['15/1 – 14/2', 'Tết Nguyên đán', tet]] },
-  { m: 'T3', a: [['7/3', 'Hội nghị cư dân'], ['8/3', 'Tặng hoa chị em cư dân']] },
-  { m: 'T4', h: [['16 – 18/4', 'Giỗ Tổ Hùng Vương, 3 ngày'], ['30/4 – 3/5', 'Giải phóng miền Nam & Quốc tế Lao động, 4 ngày']], a: [] },
-  { m: 'T5', a: [['30/5', 'Ngày hội thiếu nhi']] },
-  { m: 'T6', a: [['Đầu hè', 'Sinh hoạt hè']] },
-  { m: 'T7', h: [['27/7', 'Ngày Tổ quốc tri ân, 1 ngày']], a: [['Giữa năm', 'Công khai thu chi 6 tháng']] },
-  { m: 'T9', h: [['2 – 5/9', 'Quốc khánh, 4 ngày']], a: [['8/2027 – 11/9', 'Trung thu']] },
-  { m: 'T10', a: [['20/10', 'Tặng hoa chị em, ngày Phụ nữ Việt Nam']] },
-  { m: 'T11', h: [['24/11', 'Ngày Văn hóa Việt Nam, 1 ngày']], a: [['21/11', 'Ngày hội văn hóa cư dân']] },
-  { m: 'T12', a: [['12/2027', 'Noel 2027'], ['26/12', 'Tổng kết năm']] },
+  { m: 'T12', y: '2026', a: [['15/12 – 01/2027', 'Noel 2026', noel, '24/12/2026']] },
+  { m: 'T1', h: [['1 – 3/1', 'Tết Dương lịch, 3 ngày', '1/1/2027']], a: [] },
+  { m: 'T2', h: [['4 – 10/2', 'Tết Nguyên đán, 7 ngày', '6/2/2027']], a: [['15/1 – 14/2', 'Tết Nguyên đán', tet, '31/1/2027']] },
+  { m: 'T3', a: [['7/3', 'Hội nghị cư dân', null, '7/3/2027'], ['8/3', 'Tặng hoa chị em cư dân', null, '8/3/2027']] },
+  { m: 'T4', h: [['16 – 18/4', 'Giỗ Tổ Hùng Vương, 3 ngày', '16/4/2027'], ['30/4 – 3/5', 'Giải phóng miền Nam & Quốc tế Lao động, 4 ngày', '30/4/2027']], a: [] },
+  { m: 'T5', a: [['30/5', 'Ngày hội thiếu nhi', null, '30/5/2027']] },
+  { m: 'T6', a: [['Đầu hè', 'Sinh hoạt hè', null, '15/6/2027']] },
+  { m: 'T7', h: [['27/7', 'Ngày Tổ quốc tri ân, 1 ngày', '27/7/2027']], a: [['Giữa năm', 'Công khai thu chi 6 tháng', null, '5/7/2027']] },
+  { m: 'T9', h: [['2 – 5/9', 'Quốc khánh, 4 ngày', '2/9/2027']], a: [['8/2027 – 11/9', 'Trung thu', null, '11/9/2027']] },
+  { m: 'T10', a: [['20/10', 'Tặng hoa chị em, ngày Phụ nữ Việt Nam', null, '20/10/2027']] },
+  { m: 'T11', h: [['24/11', 'Ngày Văn hóa Việt Nam, 1 ngày', '24/11/2027']], a: [['21/11', 'Ngày hội văn hóa cư dân', null, '21/11/2027']] },
+  { m: 'T12', a: [['12/2027', 'Noel 2027', null, '24/12/2027'], ['26/12', 'Tổng kết năm', null, '26/12/2027']] },
 ]
+const monId = x => 'm-' + (x.y || '2027') + '-' + x.m.slice(1)
+
+// Dải cả năm: 1/12/2026 → 31/12/2027 trên một đường kẻ; chấm đặc là sự kiện, chấm rỗng là ngày nghỉ
+const T0 = Date.UTC(2026, 11, 1), T1 = Date.UTC(2028, 0, 1)
+const pct = s => { const [d, m, y] = s.split('/').map(Number); return ((Date.UTC(y, m - 1, d) - T0) / (T1 - T0) * 100).toFixed(2) + '%' }
+const dots = M.flatMap(x => [
+  ...(x.h || []).map(h => ({ hol: 1, at: pct(h[2]), name: h[0] + ' · ' + h[1], to: monId(x) })),
+  ...x.a.map(a => ({ hol: 0, at: pct(a[3]), name: a[0] + ' · ' + a[1], to: monId(x) })),
+])
+const ticks = Array.from({ length: 13 }, (_, i) => {
+  const y = i ? 2027 : 2026, m = i ? i : 12
+  return { at: ((Date.UTC(y, m - 1, 1) - T0) / (T1 - T0) * 100).toFixed(2) + '%', label: 'T' + m + (i ? '' : '/26') }
+})
 
 // Thu chi từng sự kiện có trang: thu, chi thực tế, còn lại, số hóa đơn
 const money = p => { const t = totals(p); return { ...t, hd: (p.hd || []).length, est: p.est, link: '/' + p.slug } }
@@ -44,16 +54,20 @@ const ti = ev.reduce((s, a) => s + a.ti - a.carry, 0), to = ev.reduce((s, a) => 
         <div class="q"><small>Còn lại</small><b>{{ vnd(ti - to) }}</b></div>
       </div>
       <p class="note">Thu cả năm không tính lại tiền dư chuyển từ dịp trước sang dịp sau.</p>
-      <div class="yr" role="img" aria-label="Dải năm 2027 với các kỳ nghỉ lễ"><i v-for="b in bars" :key="b.left" :class="{ t: b.t }" :style="{ left: b.left, width: b.width }"></i></div>
-      <div class="ms"><span v-for="i in 12" :key="i">T{{ i }}</span></div>
-      <div class="lg"><span><i></i>Kỳ nghỉ lễ</span><span><i class="t"></i>Tết Nguyên đán</span></div>
+      <div class="ytl" aria-label="Dòng thời gian từ tháng 12/2026 đến tháng 12/2027">
+        <i class="ln" aria-hidden="true"></i>
+        <span v-for="t in ticks" :key="t.label" class="tk" :style="{ left: t.at }" aria-hidden="true"></span>
+        <RouterLink v-for="d in dots" :key="d.name" :to="{ hash: '#' + d.to }" class="dot" :class="{ hol: d.hol }" :style="{ left: d.at }" :title="d.name" :aria-label="d.name"></RouterLink>
+      </div>
+      <div class="ms"><span v-for="t in ticks" :key="t.label" :style="{ left: t.at }">{{ t.label }}</span></div>
+      <div class="lg"><span><i class="e"></i>Sự kiện</span><span><i class="h"></i>Ngày nghỉ lễ</span></div>
     </div>
   </header>
 
   <section class="band" style="padding-top:8px">
     <div class="wrap">
       <h2 class="h2">Từng tháng</h2>
-      <section v-for="(x, i) in M" :key="i" class="mon">
+      <section v-for="(x, i) in M" :id="monId(x)" :key="i" class="mon">
         <h3 class="mh">{{ monthName(x.m) }}<small v-if="x.y"> · {{ x.y }}</small></h3>
         <!-- Dòng thời gian: đường kẻ dọc, mỗi mục một chấm; chấm rỗng là ngày nghỉ, chấm đặc là sự kiện -->
         <ul class="ev">
@@ -82,14 +96,19 @@ const ti = ev.reduce((s, a) => s + a.ti - a.carry, 0), to = ev.reduce((s, a) => 
 .sum div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .sum small{display:block;color:var(--ink2);font-size:13px}
 .sum b{font-size:clamp(18px,2.6vw,26px);font-variant-numeric:tabular-nums}
-.yr{position:relative;height:44px;background:var(--bg3);border-radius:10px;overflow:hidden;margin-top:22px}
-.yr i{position:absolute;top:0;bottom:0;background:var(--ink2);opacity:.55;min-width:4px}
-.yr i.t{background:var(--ink);opacity:.9}
-.ms{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:13px;color:var(--ink2);margin-top:6px;text-align:center}
-.ms span{border-left:1px solid var(--line)}
-.lg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:14px;color:var(--ink2)}
-.lg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;background:var(--ink2);opacity:.55}
-.lg i.t{background:var(--ink);opacity:.9}
+.ytl{position:relative;height:30px;margin:22px 8px 0}
+.ln{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--line)}
+.tk{position:absolute;top:50%;width:1px;height:10px;margin-top:-5px;background:var(--ink2);opacity:.5}
+.dot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ink);box-sizing:border-box}
+.dot.hol{background:var(--bg);border:2px solid var(--ink2)}
+.dot:hover,.dot:focus-visible{transform:scale(1.4)}
+.ms{position:relative;height:18px;margin:2px 8px 0;font-size:12px;color:var(--ink2)}
+.ms span{position:absolute;white-space:nowrap}
+.lg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:var(--ink2)}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;box-sizing:border-box}
+.lg i.e{background:var(--ink)}
+.lg i.h{border:2px solid var(--ink2)}
+.mon{scroll-margin-top:var(--stick)}
 .h2{font-size:clamp(22px,3vw,30px);margin-bottom:12px}
 
 /* Từng tháng: tháng làm tiêu đề; mục bên dưới là dòng thời gian có chấm */
@@ -115,8 +134,8 @@ const ti = ev.reduce((s, a) => s + a.ti - a.carry, 0), to = ev.reduce((s, a) => 
   .sum{grid-template-columns:1fr 1fr}
   .sum .q{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline}
   .sum b{font-size:clamp(16px,4.8vw,20px)}
-  .yr{height:34px}
-  .ms{font-size:11px}
+  .ms{font-size:10px}
+  .ms span:nth-child(even){display:none}
   .ev li{font-size:15px}
   .mo{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 10px;justify-content:stretch}
   .mo dd{font-size:13px}
