@@ -1,7 +1,7 @@
 <script setup>
 import { computed, watchEffect } from 'vue'
 import StatusTag from '../components/StatusTag.vue'
-import { vnd, groupOf } from '../data/index.js'
+import { vnd, groupOf, moneyOf } from '../data/index.js'
 
 // Trang chi tiết một hạng mục: /<slug trang>/<id hạng mục>
 const props = defineProps({ e: Object, id: String })
@@ -12,8 +12,7 @@ const prev = computed(() => props.e.hm[i.value - 1])
 const next = computed(() => props.e.hm[i.value + 1])
 const group = computed(() => groupOf(props.e))
 const mocs = computed(() => props.e.tl.filter(x => x.hm === props.id))
-const chi = computed(() => props.e.chi.filter(x => x[3] === props.id))
-const tong = computed(() => chi.value.reduce((a, x) => a + x[1], 0))
+const m = computed(() => moneyOf(props.e, props.id))
 
 watchEffect(() => { document.title = (h.value ? h.value.ten + ' · ' : '') + props.e.tab })
 </script>
@@ -51,12 +50,20 @@ watchEffect(() => { document.title = (h.value ? h.value.ten + ' · ' : '') + pro
                 <p v-else class="none">Không có mốc riêng; theo {{ e.wkCols[1].toLowerCase() }} ở bên cạnh.</p>
               </div>
               <div class="card">
-                <h2>{{ e.est ? 'Chi dự kiến' : 'Chi phí' }}</h2>
-                <template v-if="chi.length">
-                  <div v-for="x in chi" :key="x[0]" class="li"><span>{{ x[0] }}</span><b :class="{ neg: x[1] < 0 }">{{ vnd(x[1]) }}</b><small v-if="x[2]">{{ x[2] }}</small></div>
-                  <div class="tot"><span>Cộng</span><b>{{ vnd(tong) }}</b></div>
+                <h2>Thu &amp; {{ e.est ? 'chi dự kiến' : 'chi' }}</h2>
+                <div class="sum">
+                  <span>Thu</span><b class="ti">{{ m.thu.length ? vnd(m.ti) : '—' }}</b>
+                  <span>{{ e.est ? 'Chi dự kiến' : 'Chi' }}</span><b>{{ m.chi.length ? vnd(m.to) : '—' }}</b>
+                </div>
+                <template v-if="m.thu.length">
+                  <h3 class="sh">Khoản thu</h3>
+                  <div v-for="x in m.thu" :key="x[0]" class="li"><span>{{ x[0] }}</span><b class="ti">{{ vnd(x[1]) }}</b><small v-if="x[2]">{{ x[2] }}</small></div>
                 </template>
-                <p v-else class="none">Chưa có khoản chi gắn với hạng mục này.</p>
+                <template v-if="m.chi.length">
+                  <h3 class="sh">Khoản chi</h3>
+                  <div v-for="x in m.chi" :key="x[0]" class="li"><span>{{ x[0] }}</span><b :class="{ neg: x[1] < 0 }">{{ vnd(x[1]) }}</b><small v-if="x[2]">{{ x[2] }}</small></div>
+                </template>
+                <p v-if="!m.thu.length && !m.chi.length" class="none">Chưa có khoản thu chi gắn với hạng mục này.</p>
               </div>
             </div>
           </div>
@@ -94,8 +101,10 @@ watchEffect(() => { document.title = (h.value ? h.value.ten + ' · ' : '') + pro
 .km{font-size:12px;color:var(--dk);background:var(--ac);border-radius:99px;padding:1px 8px}
 .none{color:var(--ink2);font-size:14px;margin:0}
 .li .neg{color:var(--red)}
-.tot{display:flex;justify-content:space-between;padding-top:8px;font-weight:600;font-variant-numeric:tabular-nums}
-.tot b{color:var(--ac)}
+.sum{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-variant-numeric:tabular-nums;padding-bottom:6px}
+.sum span{color:var(--ink2)}.sum b{text-align:end}
+.ti{color:var(--grn)}
+.sh{font:600 13px "Be Vietnam Pro",sans-serif;color:var(--ink2);margin:12px 0 0;text-transform:uppercase;letter-spacing:.04em}
 .pn{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
 .pn a{display:flex;flex-direction:column;text-decoration:none;background:var(--bg2);border-radius:12px;padding:10px 14px;max-width:48%}
 .pn a:hover{background:#1c4433}

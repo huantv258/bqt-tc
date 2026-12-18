@@ -52,5 +52,11 @@ export function totals(e) {
   return { ti, to, ac, q: ti - ac, carry }
 }
 
+// Thu, chi gắn với một hạng mục: các dòng thu/chi có cột thứ 4 là id hạng mục
+export function moneyOf(e, id) {
+  const thu = e.thu.filter(x => x[3] === id), chi = e.chi.filter(x => x[3] === id)
+  return { thu, chi, ti: sum(thu), to: sum(chi) }
+}
+
 // Dư Noel chuyển sang Tết: lấy đúng quỹ còn lại của Noel, sửa Noel là Tết tự đổi theo
 tet.thu.find(x => x[3] === 'carry')[1] = totals(noel).q

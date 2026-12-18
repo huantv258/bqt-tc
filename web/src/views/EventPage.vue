@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import MoneyRow from '../components/MoneyRow.vue'
 import StatusTag from '../components/StatusTag.vue'
 import MomentGallery from '../components/MomentGallery.vue'
-import { vnd, totals, STATUS } from '../data/index.js'
+import { vnd, totals, STATUS, moneyOf } from '../data/index.js'
 
 // Dùng chung cho Noel, Tết, Quỹ bảo trì: dữ liệu nằm trong src/data
 const props = defineProps({ e: Object })
@@ -11,6 +11,11 @@ const t = computed(() => totals(props.e))
 const max = computed(() => Math.max(...[...props.e.thu, ...props.e.chi].map(x => Math.abs(x[1]))))
 const byId = computed(() => Object.fromEntries(props.e.hm.map(h => [h.id, h])))
 const link = id => `/${props.e.slug}/${id}`
+// Thu chi theo từng hạng mục; "—" khi hạng mục chưa có khoản nào gắn vào
+const money = computed(() => Object.fromEntries(props.e.hm.map(h => [h.id, moneyOf(props.e, h.id)])))
+const cell = (rows, v) => (rows.length ? vnd(v) : '—')
+const sumAll = computed(() => Object.values(money.value).reduce((a, m) => ({ ti: a.ti + m.ti, to: a.to + m.to }), { ti: 0, to: 0 }))
+const chiLabel = computed(() => (props.e.est ? 'Chi dự kiến' : 'Chi'))
 // Đếm số hạng mục theo trạng thái, theo thứ tự trong STATUS
 const counts = computed(() => Object.keys(STATUS)
   .map(k => ({ k, n: props.e.hm.filter(h => h.tt === k).length }))
@@ -54,17 +59,28 @@ const counts = computed(() => Object.keys(STATUS)
           <h3><em>Phần 2</em>{{ e.wkTitle }}</h3>
           <p class="cnt">{{ e.hm.length }} hạng mục<template v-for="c in counts" :key="c.k"> · <StatusTag :tt="c.k" /> {{ c.n }}</template></p>
           <table class="stack">
-            <thead><tr><th v-for="c in e.wkCols" :key="c">{{ c }}</th><th>Trạng thái</th></tr></thead>
+            <thead><tr><th v-for="c in e.wkCols" :key="c">{{ c }}</th><th class="num">Thu</th><th class="num">{{ chiLabel }}</th><th>Trạng thái</th></tr></thead>
             <tbody>
               <tr v-for="h in e.hm" :key="h.id">
                 <td :data-l="e.wkCols[0]"><RouterLink :to="link(h.id)" class="hl">{{ h.ten }}</RouterLink></td>
                 <td :data-l="e.wkCols[1]">{{ h.tg }}</td>
                 <td :data-l="e.wkCols[2]">{{ h.pt }}</td>
                 <td :data-l="e.wkCols[3]" class="eq">{{ h.tb }}</td>
+                <td data-l="Thu" class="num" :class="{ inc: money[h.id].ti, dim: !money[h.id].thu.length }">{{ cell(money[h.id].thu, money[h.id].ti) }}</td>
+                <td :data-l="chiLabel" class="num" :class="{ neg: money[h.id].to < 0, dim: !money[h.id].chi.length }">{{ cell(money[h.id].chi, money[h.id].to) }}</td>
                 <td data-l="Trạng thái"><StatusTag :tt="h.tt" /></td>
               </tr>
             </tbody>
+            <tfoot>
+              <tr>
+                <td :colspan="e.wkCols.length" data-l="">Cộng theo hạng mục</td>
+                <td data-l="Thu" class="num inc">{{ vnd(sumAll.ti) }}</td>
+                <td :data-l="chiLabel" class="num">{{ vnd(sumAll.to) }}</td>
+                <td class="ft"></td>
+              </tr>
+            </tfoot>
           </table>
+          <p v-if="sumAll.ti !== t.ti || sumAll.to !== t.to" class="note">Các khoản chưa gắn với hạng mục nào (như dự phòng, số dư quỹ) chỉ có trong Phần 3, nên tổng ở đây có thể nhỏ hơn.</p>
         </div>
 
         <div id="thu-chi" class="sec">
@@ -97,4 +113,17 @@ a.ti:hover span{text-decoration:underline;text-underline-offset:3px}
 .cnt{margin:-4px 0 6px;color:var(--ink2);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
 .hl{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--ac)}
 .hl:hover{color:var(--ac)}
+.num{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.num{font-weight:600}
+td.inc{color:var(--grn)}
+#chi-tiet td:first-child{min-width:9.5em}
+td.neg{color:var(--red)}
+td.dim{color:var(--ink2);font-weight:400}
+tfoot td{font-weight:600;border-bottom:0;border-top:2px solid var(--line)}
+@media(max-width:640px){
+  .num{text-align:start}
+  tfoot tr{border-bottom:0}
+  tfoot td[colspan]{padding-inline-start:0}
+  tfoot td[colspan]::before,tfoot td.ft{display:none}
+}
 </style>
