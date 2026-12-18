@@ -24,41 +24,46 @@ const phases = computed(() => {
       <div class="wrap">
         <h1>{{ e.title }}</h1>
         <p class="sub">{{ e.sub }}</p>
-
-        <RouterLink :to="base + '/thu-chi'" class="money" aria-label="Xem thu chi và hóa đơn">
-          <span><small>Thu</small><b class="t">{{ vnd(t.ti) }}</b></span>
-          <span><small>{{ e.est ? 'Chi thực tế' : 'Chi' }}</small><b>{{ vnd(t.ac) }}</b></span>
-          <span class="q"><small>Còn lại</small><b>{{ vnd(t.q) }}</b></span>
-          <em>Thu chi · Hóa đơn: {{ (e.hd || []).length }} ›</em>
-        </RouterLink>
-
-        <div class="pg" :aria-label="`Tiến độ: ${all.xong} trên ${all.n} hạng mục hoàn thành`">
-          <i><b :style="{ width: all.pct * 100 + '%' }"></b></i><span><b>{{ all.xong }}</b>/{{ all.n }} hạng mục xong</span>
-        </div>
-
-        <dl class="info"><template v-for="x in e.ov" :key="x[0]"><dt>{{ x[0] }}</dt><dd>{{ x[1] }}</dd></template></dl>
       </div>
     </header>
 
     <section class="band" style="padding-top:0">
       <div class="wrap">
-        <div id="ke-hoach" class="sec">
-          <h2 class="st2">{{ e.wkTitle }}</h2>
-          <template v-for="g in phases" :key="g.moc + g.ten">
-            <p v-if="g.note" class="nt"><b>{{ g.moc }}</b> · {{ g.ten }}</p>
-            <section v-else :id="'gd-' + g.id" class="grp">
-              <header class="gh">
-                <span class="gn">{{ g.n }}</span>
-                <div><b>{{ g.ten }}</b><small>{{ g.moc }}</small></div>
-                <span class="gp">{{ g.p.xong }}/{{ g.p.n }}</span>
-              </header>
-              <RouterLink v-for="h in g.hm" :key="h.id" :to="base + '/' + h.id" class="it">
-                <span class="nm">{{ h.ten }}<small>{{ h.tg }}</small></span>
-                <StatusTag :tt="h.tt" />
-                <span class="go" aria-hidden="true">›</span>
-              </RouterLink>
-            </section>
-          </template>
+        <!-- Máy tính: cột trái (tiền, tiến độ, thông tin) dính khi cuộn, cột phải là kế hoạch. Điện thoại: xếp dọc. -->
+        <div class="lay">
+          <aside class="side">
+            <RouterLink :to="base + '/thu-chi'" class="money" aria-label="Xem thu chi và hóa đơn">
+              <span><small>Thu</small><b class="t">{{ vnd(t.ti) }}</b></span>
+              <span><small>{{ e.est ? 'Chi thực tế' : 'Chi' }}</small><b>{{ vnd(t.ac) }}</b></span>
+              <span class="q"><small>Còn lại</small><b>{{ vnd(t.q) }}</b></span>
+              <em>Thu chi · Hóa đơn: {{ (e.hd || []).length }} ›</em>
+            </RouterLink>
+
+            <div class="pg" :aria-label="`Tiến độ: ${all.xong} trên ${all.n} hạng mục hoàn thành`">
+              <i><b :style="{ width: all.pct * 100 + '%' }"></b></i><span><b>{{ all.xong }}</b>/{{ all.n }} hạng mục xong</span>
+            </div>
+
+            <dl class="info"><template v-for="x in e.ov" :key="x[0]"><dt>{{ x[0] }}</dt><dd>{{ x[1] }}</dd></template></dl>
+          </aside>
+
+          <div id="ke-hoach" class="sec plan">
+            <h2 class="st2">{{ e.wkTitle }}</h2>
+            <template v-for="g in phases" :key="g.moc + g.ten">
+              <p v-if="g.note" class="nt"><b>{{ g.moc }}</b> · {{ g.ten }}</p>
+              <section v-else :id="'gd-' + g.id" class="grp">
+                <header class="gh">
+                  <span class="gn">{{ g.n }}</span>
+                  <div><b>{{ g.ten }}</b><small>{{ g.moc }}</small></div>
+                  <span class="gp">{{ g.p.xong }}/{{ g.p.n }}</span>
+                </header>
+                <RouterLink v-for="h in g.hm" :key="h.id" :to="base + '/' + h.id" class="it">
+                  <span class="nm">{{ h.ten }}<small>{{ h.tg }}</small></span>
+                  <StatusTag :tt="h.tt" />
+                  <span class="go" aria-hidden="true">›</span>
+                </RouterLink>
+              </section>
+            </template>
+          </div>
         </div>
 
         <div v-if="e.anh" id="khoanh-khac" class="sec">
@@ -71,12 +76,23 @@ const phases = computed(() => {
 </template>
 
 <style scoped>
-.hd{padding-bottom:8px}
+.hd{padding-bottom:4px}
+/* Bố cục máy tính: 2 cột */
+.lay{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){
+  .lay{grid-template-columns:340px minmax(0,1fr);gap:28px;align-items:start}
+  .side{position:sticky;top:calc(var(--navh) + 16px)}
+  .side .money{margin-top:8px}
+  .plan{margin-top:8px}
+  .info{grid-template-columns:6em minmax(0,1fr)}
+}
 /* Khối tiền tóm tắt: một thẻ, bấm để vào màn thu chi */
-.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 16px;margin-top:18px;padding:14px 16px;background:var(--bg2);border-radius:14px;text-decoration:none;border:1px solid var(--line)}
+.money{display:grid;grid-template-columns:1fr;gap:6px;margin-top:14px;padding:14px 16px;background:var(--bg2);border-radius:14px;text-decoration:none;border:1px solid var(--line)}
 .money:hover{border-color:var(--ac)}
-.money small{display:block;color:var(--ink2);font-size:13px}
-.money b{font-size:clamp(18px,2.4vw,24px);font-variant-numeric:tabular-nums;line-height:1.25}
+.money>span{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.money small{color:var(--ink2);font-size:14px}
+.money .q{border-top:1px solid var(--line);padding-top:8px}
+.money b{font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.25}
 .money em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--ink2);text-align:end}
 .pg{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:14px;color:var(--ink2)}
 .pg>i{flex:1;max-width:320px;height:6px;border-radius:3px;background:var(--bg2);overflow:hidden}
@@ -103,9 +119,8 @@ const phases = computed(() => {
 .go{color:var(--ink2);font-size:20px;text-align:center}
 
 @media(max-width:760px){
-  .money{grid-template-columns:1fr 1fr;padding:12px 14px}
-  .money b{font-size:clamp(17px,5.2vw,21px)}
-  .money .q{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:6px;margin-top:2px}
+  .money{padding:12px 14px}
+  .money b{font-size:18px}
   .gh small{display:block;margin-left:0}
   .info{font-size:14px;grid-template-columns:6em minmax(0,1fr)}
 }

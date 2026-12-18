@@ -67,6 +67,7 @@ const ti = ev.reduce((s, a) => s + a.ti - a.carry, 0), to = ev.reduce((s, a) => 
   <section class="band" style="padding-top:8px">
     <div class="wrap">
       <h2 class="h2">Từng tháng</h2>
+      <div class="months">
       <section v-for="(x, i) in M" :id="monId(x)" :key="i" class="mon">
         <h3 class="mh">{{ monthName(x.m) }}<small v-if="x.y"> · {{ x.y }}</small></h3>
         <!-- Dòng thời gian: đường kẻ dọc, mỗi mục một chấm; chấm rỗng là ngày nghỉ, chấm đặc là sự kiện -->
@@ -86,6 +87,7 @@ const ti = ev.reduce((s, a) => s + a.ti - a.carry, 0), to = ev.reduce((s, a) => 
           <li v-if="!x.a.length && !(x.h || []).length" class="hol">Chưa có sự kiện</li>
         </ul>
       </section>
+      </div>
     </div>
   </section>
 </template>
@@ -108,7 +110,9 @@ const ti = ev.reduce((s, a) => s + a.ti - a.carry, 0), to = ev.reduce((s, a) => 
 .lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;box-sizing:border-box}
 .lg i.e{background:var(--ink)}
 .lg i.h{border:2px solid var(--ink2)}
-.mon{scroll-margin-top:var(--stick)}
+.mon{scroll-margin-top:var(--stick);break-inside:avoid}
+/* Máy tính: các tháng chia 2 cột */
+@media(min-width:1000px){.months{columns:2;column-gap:40px}.mon{display:inline-block;width:100%}}
 .h2{font-size:clamp(22px,3vw,30px);margin-bottom:12px}
 
 /* Từng tháng: tháng làm tiêu đề; mục bên dưới là dòng thời gian có chấm */

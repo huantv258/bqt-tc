@@ -41,7 +41,7 @@ const groups = MENU.map(g => ({
 .gh{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
 .gh h2{font-size:clamp(26px,3.6vw,36px)}
 .gh span{color:var(--ink2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 .hc{display:block;text-decoration:none;background:var(--bg2);border-radius:14px;padding:18px 20px;border:1px solid var(--line);transition:transform .15s}
 .hc:hover{transform:translateY(-2px)}
