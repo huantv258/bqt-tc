@@ -3,6 +3,7 @@ import { vnd, totals, noel, tet } from '../data/index.js'
 
 // Kế hoạch năm — chuyển từ "Kế hoạch năm 2027 TC3.html".
 // Thu chi Noel và Tết lấy thẳng từ trang của từng dịp, nên chỉ cần sửa một chỗ.
+// Thu của Tết ở đây bỏ phần dư chuyển từ Noel, để tổng thu cả năm không bị tính hai lần.
 const sh = n => (n ? vnd(n) : '—')
 const doy = s => { const [d, m] = s.split('/').map(Number); return (Date.UTC(2027, m - 1, d) - Date.UTC(2027, 0, 1)) / 864e5 }
 
@@ -15,7 +16,7 @@ const N = totals(noel), T = totals(tet)
 const M = [
   { m: 'T12', y: '2026', hot: 1, a: [['15/12 – 01/2027', 'Noel 2026', N.ti, N.ac, '/' + noel.slug]] },
   { m: 'T1', h: [['1 – 3/1', 'Tết Dương lịch, 3 ngày']], a: [] },
-  { m: 'T2', hot: 1, h: [['4 – 10/2', 'Tết Nguyên đán, 7 ngày']], a: [['15/1 – 14/2', 'Tết Nguyên đán', T.ti, T.ac, '/' + tet.slug]] },
+  { m: 'T2', hot: 1, h: [['4 – 10/2', 'Tết Nguyên đán, 7 ngày']], a: [['15/1 – 14/2', 'Tết Nguyên đán', T.ti - T.carry, T.ac, '/' + tet.slug]] },
   { m: 'T3', a: [['7/3', 'Hội nghị cư dân', 0, 0], ['8/3', 'Tặng hoa chị em cư dân', 0, 0]] },
   { m: 'T4', h: [['16 – 18/4', 'Giỗ Tổ Hùng Vương, 3 ngày'], ['30/4 – 3/5', 'Giải phóng miền Nam & Quốc tế Lao động, 4 ngày']], a: [['Trước 30/4', 'Kiểm tra PCCC', 0, 0]] },
   { m: 'T5', a: [['30/5', 'Ngày hội thiếu nhi', 0, 0]] },

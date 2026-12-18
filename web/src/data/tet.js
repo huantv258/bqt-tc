@@ -32,7 +32,7 @@ export default {
   thu: [
     ['Quỹ Tết đã nhận', 20000000, ''],
     ['Cây đào', 0, 'BQL cấp bằng hiện vật, ngoài quỹ'],
-    ['Dư từ Noel chuyển sang', 0, 'nếu có'],
+    ['Dư từ Noel chuyển sang', 0, 'tự lấy từ quỹ còn lại của Noel 2026', 'carry'],
     ['Cư dân ủng hộ thêm', 0, 'cập nhật trên nhóm'],
   ],
   chi: [

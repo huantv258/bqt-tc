@@ -30,7 +30,10 @@ export default {
     ['Pháo hoa (nếu có)', '24/12, 21h', '1 người phụ trách', 'Pháo hoa không tiếng nổ, bình chữa cháy, dây ngăn; bắn ngoài trời'],
     ['Dọn dẹp', '24/12, 22h', 'BQT + phụ huynh', 'Túi rác; quà sót giữ tại lễ tân đến 25/12'],
   ],
-  thu: [['Kinh phí nhận từ BQT', 17900000, '']],
+  thu: [
+    ['Kinh phí nhận từ BQT', 17900000, ''],
+    ['Cư dân đóng góp', 0, 'cập nhật trên nhóm'],
+  ],
   chi: [
     ['Cây thông + đồ trang trí', 17560000, ''],
     ['Đồ mix thêm', 420000, 'nhờ C. Ngô Hằng mua'],
@@ -39,5 +42,5 @@ export default {
     ['Chiết khấu 10% hóa đơn 15/12', -1756000, ''],
     ['Trả lại 4 đèn', -1200000, ''],
   ],
-  nt: '',
+  nt: 'Quỹ còn lại chuyển sang Tết 2027.',
 }
