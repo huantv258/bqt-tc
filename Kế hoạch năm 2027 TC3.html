@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kế hoạch năm 2027 TC3</title>
+<meta name="claude:search" content="Kế hoạch hoạt động cư dân chung cư từ Noel 2026 đến hết năm 2027 dạng timeline, ghép với lịch nghỉ lễ chính thức của Việt Nam. Đầu trang là khối thu chi thực tế của cả năm và dải năm cho thấy các kỳ nghỉ; bên dưới là từng tháng với ngày nghỉ và các sự kiện cộng đồng, mỗi sự kiện kèm cột thu chi thực tế. Nền xanh thông đậm, điểm vàng và hồng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f2a20;--bg2:#163829;--bg3:#0b1f17;--ink:#f6f1e4;--ink2:#c3d2c7;--dk:#1c2420;--gold:#e7c36a;--pink:#f29bb0;--grn:#8fd1a8;--line:#2c5240}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.n{color:var(--ink2);font-size:14px;margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+h1{font-size:clamp(32px,5vw,48px);margin-bottom:8px}
+.k{color:var(--ink2);margin:0 0 20px;max-width:64ch}
+.tc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.tc{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg2);border-radius:14px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:18px;display:flex;justify-content:space-between;gap:10px;font-family:"Be Vietnam Pro",sans-serif}
+.card h3 span{font-family:"Playfair Display",serif;font-size:28px;font-variant-numeric:tabular-nums}
+.in h3{color:var(--grn)}.out h3{color:var(--gold)}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.li b{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.li small{grid-column:1/-1;color:var(--ink2);font-size:13px}
+.li .bar{grid-column:1/-1;height:5px;border-radius:3px;background:var(--bg3)}
+.li .bar i{display:block;height:100%;border-radius:3px}
+.bal{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;background:var(--bg3);border-radius:12px;padding:12px 16px;font-size:17px}
+.bal b{color:var(--pink);font-variant-numeric:tabular-nums}
+.yr{position:relative;height:56px;background:var(--bg3);border-radius:12px;overflow:hidden;margin-top:28px}
+.yr i{position:absolute;top:0;bottom:0;background:var(--pink);min-width:4px}
+.yr i.t{background:var(--gold)}
+.ms{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:13px;color:var(--ink2);margin-top:6px;text-align:center}
+.ms span{border-left:1px solid var(--line)}
+.lg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:14px;color:var(--ink2)}
+.lg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+</style>
+<header class="band">
+ <div class="wrap">
+  <h1>Từ Noel 2026 đến hết 2027 của cư dân TC3</h1>
+  <div class="tc">
+   <div class="card in"><h3>Thu cả năm <span id="ti"></span></h3><div id="thu"></div></div>
+   <div class="card out"><h3>Chi cả năm <span id="to"></span></h3><div id="chi"></div></div>
+  </div>
+  <div class="bal"><span>Cân đối thu − chi</span><b id="bal"></b></div>
+  <div class="yr" id="yr" role="img" aria-label="Dải năm 2027 với các kỳ nghỉ lễ"></div>
+  <div class="ms" id="ms"></div>
+  <div class="lg"><span><i style="background:var(--pink)"></i>Kỳ nghỉ lễ</span><span><i style="background:var(--gold)"></i>Tết Nguyên đán</span></div>
+ </div>
+</header>
+
+<style>
+#tl{position:relative;margin:0;padding:0;list-style:none}
+#tl::before{content:"";position:absolute;left:3.4em;top:6px;bottom:6px;width:2px;background:var(--line)}
+.r{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:0 22px;padding:10px 0;position:relative}
+.r::after{content:"";position:absolute;left:calc(3.4em - 6px);top:20px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--ink2)}
+.r.hot::after{border-color:var(--gold);background:var(--gold)}
+.m{font-family:"Playfair Display",serif;font-size:26px;color:var(--ink2);line-height:1.2;padding-right:14px}
+.r.hot .m{color:var(--gold)}
+.m small{display:block;font:500 13px 'Be Vietnam Pro',sans-serif;color:var(--ink2)}
+.c{display:flex;flex-direction:column;gap:6px;padding-left:4px}
+.h{border-radius:10px;padding:8px 12px;font-size:15px;background:#f29bb024;border-left:3px solid var(--pink)}
+.h b{color:var(--pink)}
+.a{display:grid;grid-template-columns:minmax(0,1fr) 11.5em;gap:4px 14px;background:var(--bg2);border-left:3px solid var(--gold);border-radius:10px;padding:9px 12px;font-size:15px}
+.a>div>b{color:var(--gold)}
+.a ul{margin:4px 0 0;padding-left:18px;color:var(--ink2);font-size:14px}
+.mo{font-size:14px;font-variant-numeric:tabular-nums;border-left:1px solid var(--line);padding-left:12px;align-self:start;display:grid;grid-template-columns:auto 1fr;gap:0 10px}
+.mo span{color:var(--ink2)}.mo b{text-align:end;font-weight:600}
+.mo .t{color:var(--grn)}.mo .o{color:var(--gold)}
+@media(max-width:560px){.a{grid-template-columns:minmax(0,1fr)}.mo{border-left:0;border-top:1px solid var(--line);padding:6px 0 0}}
+</style>
+<section class="band" style="padding-top:8px">
+ <div class="wrap">
+  <h2 style="font-size:clamp(26px,4vw,36px);margin-bottom:16px">Từng tháng</h2>
+  <ol id="tl"></ol>
+ </div>
+</section>
+
+
+<script>
+{
+const $=s=>document.querySelector(s),vnd=n=>n.toLocaleString('vi-VN')+' ₫',sh=n=>n?vnd(n):'—';
+const doy=s=>{const[d,m]=s.split('/').map(Number);return(Date.UTC(2027,m-1,d)-Date.UTC(2027,0,1))/864e5};
+const H=[['1/1','3/1'],['4/2','10/2','t'],['16/4','18/4'],['30/4','3/5'],['27/7','27/7'],['2/9','5/9']];
+$('#yr').innerHTML=H.map(h=>{const a=doy(h[0]),b=doy(h[1])+1;return `<i class="${h[2]||''}" style="left:${(a/365*100).toFixed(2)}%;width:${((b-a)/365*100).toFixed(2)}%"></i>`}).join('');
+$('#ms').innerHTML=Array.from({length:12},(_,i)=>`<span>T${i+1}</span>`).join('');
+
+const M=[
+ {m:'T12',y:'2026',hot:1,a:[['15/12 – 01/2027','Noel 2026',17900000,16744000]]},
+ {m:'T1',h:[['1 – 3/1','Tết Dương lịch, 3 ngày']],a:[]},
+ {m:'T2',hot:1,h:[['4 – 10/2','Tết Nguyên đán, 7 ngày']],a:[['15/1 – 14/2','Tết Nguyên đán',20000000,0]]},
+ {m:'T3',a:[['7/3','Hội nghị cư dân',0,0],['8/3','Tặng hoa chị em cư dân',0,0]]},
+ {m:'T4',h:[['16 – 18/4','Giỗ Tổ Hùng Vương, 3 ngày'],['30/4 – 3/5','Giải phóng miền Nam & Quốc tế Lao động, 4 ngày']],a:[['Trước 30/4','Kiểm tra PCCC',0,0]]},
+ {m:'T5',a:[['30/5','Ngày hội thiếu nhi',0,0]]},
+ {m:'T6',a:[['Đầu hè','Sinh hoạt hè',0,0]]},
+ {m:'T7',h:[['27/7','Ngày Tổ quốc tri ân, 1 ngày']],a:[['Giữa năm','Công khai thu chi 6 tháng',0,0]]},
+ {m:'T9',hot:1,h:[['2 – 5/9','Quốc khánh, 4 ngày']],a:[['8/2027 – 11/9','Trung thu',0,0]]},
+ {m:'T10',a:[['20/10','Tặng hoa chị em, ngày Phụ nữ Việt Nam',0,0]]},
+ {m:'T11',h:[['24/11','Ngày Văn hóa Việt Nam, 1 ngày']],a:[['21/11','Ngày hội văn hóa cư dân',0,0]]},
+ {m:'T12',hot:1,a:[['12/2027','Noel 2027',0,0],['26/12','Tổng kết năm',0,0]]}
+];
+$('#tl').innerHTML=M.map(x=>`<li class="r${x.hot?' hot':''}"><div class="m">${x.m}${x.y?`<small>${x.y}</small>`:''}</div><div class="c">${(x.h||[]).map(h=>`<div class="h"><b>${h[0]}</b> · ${h[1]}</div>`).join('')}${x.a.map(a=>`<div class="a"><div><b>${a[0]}</b> · ${a[1]}${a[4]?`<ul>${a[4].map(s=>`<li>${s}</li>`).join('')}</ul>`:''}</div><div class="mo"><span>Thu</span><b class="${a[2]?'t':''}">${sh(a[2])}</b><span>Chi</span><b class="${a[3]?'o':''}">${sh(a[3])}</b></div></div>`).join('')}</div></li>`).join('');
+
+const ev=M.flatMap(x=>x.a.map(a=>[x.m+(x.y?'/'+x.y:''),...a]));
+const ti=ev.reduce((s,a)=>s+a[3],0),to=ev.reduce((s,a)=>s+a[4],0);
+const T=ev.filter(a=>a[3]),C=ev.filter(a=>!/Công khai|góp ý|Chuẩn bị|Kiểm tra|Nhận quà/.test(a[2]));
+const mx=Math.max(1,...ev.map(a=>Math.max(a[3],a[4])));
+const row=(a,v,c)=>`<div class="li"><span>${a[0]} · ${a[2]}</span><b>${sh(v)}</b>${v?`<div class="bar"><i style="width:${(v/mx*100).toFixed(1)}%;background:${c}"></i></div>`:''}</div>`;
+$('#ti').textContent=vnd(ti);$('#to').textContent=vnd(to);
+$('#thu').innerHTML=T.map(a=>row(a,a[3],'var(--grn)')).join('');
+$('#chi').innerHTML=C.map(a=>row(a,a[4],'var(--gold)')).join('');
+$('#bal').textContent=vnd(ti-to);
+}
+</script>
+</body>
+</html>

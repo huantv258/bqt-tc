@@ -1,0 +1,25 @@
+import { createApp } from 'vue'
+import { createRouter, createWebHashHistory } from 'vue-router'
+import App from './App.vue'
+import Home from './views/Home.vue'
+import YearPlan from './views/YearPlan.vue'
+import EventPage from './views/EventPage.vue'
+import { PAGES } from './data/index.js'
+import './style.css'
+
+const routes = [
+  { path: '/', component: Home, meta: { title: 'Ban Quản trị TC3' } },
+  { path: '/nam-2027', component: YearPlan, meta: { title: 'Kế hoạch năm 2027 TC3' } },
+  ...PAGES.map(p => ({ path: '/' + p.slug, component: EventPage, props: { e: p }, meta: { title: p.tab } })),
+  { path: '/:p(.*)*', redirect: '/' },
+]
+
+// Hash history: chạy được trên mọi hosting tĩnh, không cần cấu hình rewrite
+const router = createRouter({
+  history: createWebHashHistory(),
+  routes,
+  scrollBehavior: () => ({ top: 0 }),
+})
+router.afterEach(to => { document.title = to.meta.title || 'Ban Quản trị TC3' })
+
+createApp(App).use(router).mount('#app')
