@@ -57,6 +57,16 @@ export default {
     { src: '/khoanh-khac/noel-2026/cu-dan-chup-anh.webp', alt: 'Cư dân chụp ảnh lưu niệm bên cây thông', w: 2000, h: 1500 },
   ],
   // hd: ảnh hóa đơn, chứng từ. File trong web/public/hoa-don/noel-2026/
-  //   { src, alt: mô tả, w, h, hm: id hạng mục (để hiện ở màn chi tiết hạng mục), ngay: ngày hóa đơn }
-  hd: [],
+  //   { src, ten: tên ngắn dưới ảnh, alt: mô tả đầy đủ, w, h, hm: id hạng mục, ngay: ngày hóa đơn }
+  // Đã che số tài khoản, số dư, mã giao dịch và tên người trong tin nhắn trước khi đăng.
+  // Đối chiếu: 7.000.000 + 9.229.000 = 16.229.000 trả cửa hàng Hoàng Tuân
+  //   = 17.560.000 − 1.756.000 (chiết khấu 10%) − 1.200.000 (trả 4 đèn) + 1.625.000 (15 hộp mix + vòng nguyệt quế + ship)
+  hd: [
+    { src: '/hoa-don/noel-2026/hoa-don-hoang-tuan-17560000.webp', ten: 'Hóa đơn Hoàng Tuân · 17.560.000 ₫', alt: 'Hóa đơn cửa hàng Hoàng Tuân: cây 3m, hoa, châu, đèn, hộp quà, cổng trang trí, ship — 17.560.000 ₫', w: 1500, h: 2000, hm: 'trang-tri', ngay: '15/12' },
+    { src: '/hoa-don/noel-2026/tin-nhan-chiet-khau-10.webp', ten: 'Tin nhắn chiết khấu 10%', alt: 'Tin nhắn cửa hàng đồng ý chiết khấu 10% cho lần mua đầu', w: 924, h: 2000, hm: 'trang-tri', ngay: '15/12' },
+    { src: '/hoa-don/noel-2026/ck-dat-coc-7000000.webp', ten: 'CK lần 1 · 7.000.000 ₫', alt: 'Chuyển khoản lần 1 cho cửa hàng Hoàng Tuân — 7.000.000 ₫', w: 924, h: 1360, hm: 'trang-tri', ngay: '15/12' },
+    { src: '/hoa-don/noel-2026/ck-day-dien-95000.webp', ten: 'CK dây điện · 95.000 ₫', alt: 'Chuyển khoản mua dây điện, băng dính, ổ cắm — 95.000 ₫', w: 924, h: 2000, hm: 'trang-tri', ngay: '16/12' },
+    { src: '/hoa-don/noel-2026/ck-do-mix-420000.webp', ten: 'CK đồ mix · 420.000 ₫', alt: 'Chuyển khoản cho C. Ngô Hằng mua đồ mix thêm — 420.000 ₫', w: 924, h: 1320, hm: 'trang-tri', ngay: '17/12' },
+    { src: '/hoa-don/noel-2026/ck-thanh-toan-9229000.webp', ten: 'CK lần 2 · 9.229.000 ₫', alt: 'Chuyển khoản lần 2, thanh toán trang trí Noel cho cửa hàng Hoàng Tuân — 9.229.000 ₫', w: 924, h: 1420, hm: 'trang-tri', ngay: '17/12' },
+  ],
 }

@@ -1,7 +1,8 @@
 <script setup>
 import { ref } from 'vue'
 // Lưới ảnh Khoảnh khắc; bấm ảnh để xem lớn, mũi tên trái/phải để chuyển, Esc hoặc bấm nền để đóng
-const props = defineProps({ anh: Array, empty: { type: String, default: 'Ảnh sẽ được cập nhật sau sự kiện.' } })
+// doc: chế độ chứng từ (hóa đơn) — ô ảnh canh theo đầu ảnh, chú thích có ngày
+const props = defineProps({ anh: Array, doc: Boolean, empty: { type: String, default: 'Ảnh sẽ được cập nhật sau sự kiện.' } })
 const dlg = ref(null)
 const cur = ref(0)
 const show = i => { cur.value = i; dlg.value.showModal() }
@@ -21,10 +22,10 @@ const onTe = e => {
 </script>
 
 <template>
-  <div v-if="anh.length" class="gal">
+  <div v-if="anh.length" class="gal" :class="{ doc }">
     <button v-for="(a, i) in anh" :key="a.src" type="button" class="ph" :class="{ wide: a.w > a.h }" @click="show(i)">
       <img :src="a.src" :alt="a.alt" :width="a.w" :height="a.h" loading="lazy" decoding="async">
-      <span>{{ a.alt }}</span>
+      <span><b v-if="a.ngay">{{ a.ngay }} · </b>{{ a.ten || a.alt }}</span>
     </button>
   </div>
   <p v-else class="note">{{ empty }}</p>
@@ -32,7 +33,7 @@ const onTe = e => {
   <dialog ref="dlg" class="lb" aria-label="Xem ảnh" @keydown="onKey" @click="onBg" @touchstart.passive="onTs" @touchend="onTe">
     <figure v-if="anh.length">
       <img :src="anh[cur].src" :alt="anh[cur].alt">
-      <figcaption>{{ anh[cur].alt }} · {{ cur + 1 }}/{{ anh.length }}</figcaption>
+      <figcaption><template v-if="anh[cur].ngay">{{ anh[cur].ngay }} · </template>{{ anh[cur].alt }} · {{ cur + 1 }}/{{ anh.length }}</figcaption>
     </figure>
     <button type="button" class="x" aria-label="Đóng" @click="dlg.close()">✕</button>
     <template v-if="anh.length > 1">
@@ -53,6 +54,13 @@ const onTe = e => {
 }
 .ph{all:unset;cursor:zoom-in;position:relative;border-radius:14px;overflow:hidden;background:var(--bg2)}
 .ph.wide{grid-column:span 2}
+.doc .ph.wide{grid-column:auto}
+.doc .ph img{object-position:top}
+.doc{grid-auto-rows:auto}
+.doc .ph{display:flex;flex-direction:column}
+.doc .ph img{height:clamp(180px,48vw,300px);flex:none}
+.doc .ph span{position:static;background:none;padding:8px 10px;font-size:13px;line-height:1.35}
+.doc .ph span b{color:var(--ac)}
 .ph:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
 .ph:hover img{transform:scale(1.03)}

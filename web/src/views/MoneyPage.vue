@@ -49,7 +49,7 @@ watchEffect(() => { document.title = 'Thu chi · ' + props.e.tab })
         <p v-if="e.nt" class="none">{{ e.nt }}</p>
 
         <h2 class="h2">Hóa đơn <small v-if="e.hd?.length">{{ e.hd.length }}</small></h2>
-        <MomentGallery :anh="e.hd || []" empty="Chưa có ảnh hóa đơn. BQT sẽ cập nhật sau khi chi." />
+        <MomentGallery doc :anh="e.hd || []" empty="Chưa có ảnh hóa đơn. BQT sẽ cập nhật sau khi chi." />
       </div>
     </section>
   </div>

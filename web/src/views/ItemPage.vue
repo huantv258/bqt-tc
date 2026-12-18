@@ -47,7 +47,7 @@ watchEffect(() => { document.title = (h.value ? h.value.ten + ' · ' : '') + pro
           <p v-else class="none">Chưa có khoản thu chi gắn với hạng mục này.</p>
 
           <h2 class="h2">Hóa đơn</h2>
-          <MomentGallery :anh="hd" empty="Chưa có ảnh hóa đơn cho hạng mục này." />
+          <MomentGallery doc :anh="hd" empty="Chưa có ảnh hóa đơn cho hạng mục này." />
 
           <nav class="pn" aria-label="Hạng mục khác">
             <RouterLink v-if="prev" :to="base + '/' + prev.id" class="pv"><small>‹ Trước</small>{{ prev.ten }}</RouterLink><span v-else></span>
